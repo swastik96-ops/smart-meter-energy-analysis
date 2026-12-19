@@ -1,60 +1,126 @@
-# Smart Meter Energy Consumption Analysis
+# Smart Meter Data Analytics for Consumer Insights
 
 ## Project Overview
-This project focuses on analyzing smart meter electricity consumption data to identify consumer usage patterns using data analysis and machine learning techniques.
 
-The objective is to understand electricity consumption behaviour, identify groups of consumers with similar usage patterns, and explore time-series similarity using Dynamic Time Warping (DTW).
+Electricity distribution companies face challenges in managing increasing electricity demand, particularly during evening peak hours (6 PM – 10 PM).
 
-## Technologies Used
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook
+Our project aims to analyse smart meter consumption data using Machine Learning and Time-Series Analytics to:
 
-## Work Completed
+- Identify consumers with similar electricity consumption patterns.
+- Analyse daily and evening peak load behaviour.
+- Predict future electricity demand.
+- Detect unusual consumption patterns.
+- Provide explainable insights to support electricity distribution companies.
 
-### 1. Data Understanding
-- Explored the smart meter dataset.
-- Identified important columns and their data types.
-- Examined electricity consumption records.
+## Proposed Solution
 
-### 2. Data Cleaning and Preprocessing
-- Handled missing values.
-- Removed duplicate records.
-- Prepared electricity consumption records at 15-minute intervals.
+We are developing a web-based analytics platform with the following modules:
 
-### 3. Daily Load Curve Generation
-- Generated daily electricity consumption profiles.
-- Analyzed consumer usage patterns throughout the day.
-- Prepared time-series data for further analysis.
+| Module | Technology / Approach |
+|---|---|
+| Data preprocessing | Pandas, NumPy |
+| Missing-value handling | KNN / Spline Imputation |
+| Consumer clustering | K-Means + DTW |
+| Demand forecasting | LightGBM |
+| Model explainability | SHAP |
+| Data visualization | Plotly |
+| Dashboard | Streamlit |
 
-### 4. K-Means Clustering
-- Applied K-Means clustering to identify groups of consumers.
-- Grouped consumers based on electricity consumption patterns.
-- Started analyzing differences between consumer groups.
+## Project Workflow
 
-## Work in Progress
+1. Collect anonymized smart-meter readings.
+2. Clean missing values and duplicate records.
+3. Prepare 15-minute consumption records.
+4. Generate daily load curves containing 96 intervals.
+5. Apply K-Means + DTW to identify similar consumer groups.
+6. Analyse evening peak consumption patterns.
+7. Develop demand forecasting models using LightGBM.
+8. Explain model predictions using SHAP.
+9. Display results through an interactive analytics dashboard.
 
-### Dynamic Time Warping (DTW)
-- Implementing DTW for time-series similarity measurement.
-- Comparing electricity consumption patterns between consumers.
-- Investigating similarities in consumption patterns despite differences in peak timings.
+## Development Progress
 
-### Visualization
-- Visualizing consumer clusters.
-- Developing DTW distance heatmaps.
-- Comparing daily electricity consumption patterns.
+### Stage 1 – Data Preparation
 
-## Future Scope
-- Complete DTW-based similarity analysis.
-- Compare K-Means clustering with DTW-based clustering.
-- Identify meaningful consumer behaviour groups.
-- Improve visualization and interpretation of results.
+- [ ] Understand dataset columns and data types.
+- [ ] Analyse missing values.
+- [ ] Remove duplicate records.
+- [ ] Handle invalid consumption readings.
+- [ ] Prepare 15-minute consumption records.
+- [ ] Generate daily load curves (96 intervals).
+- [ ] Export cleaned datasets.
 
-## Project Status
-**Currently in Development**
+### Stage 2 – Consumer Clustering
 
-More analysis and results will be added as the project progresses.
+- [ ] Prepare daily time-series data.
+- [ ] Apply time-series normalization where appropriate.
+- [ ] Calculate DTW-based similarity.
+- [ ] Implement K-Means-based time-series clustering.
+- [ ] Identify consumer groups.
+- [ ] Visualize cluster patterns.
+- [ ] Evaluate clustering performance using Silhouette Score where appropriate.
+
+### Stage 3 – Demand Forecasting
+
+- [ ] Prepare historical consumption features.
+- [ ] Train LightGBM forecasting model.
+- [ ] Predict evening peak demand.
+- [ ] Evaluate forecasting performance.
+
+### Stage 4 – Explainable AI
+
+- [ ] Integrate SHAP.
+- [ ] Identify important demand-driving features.
+- [ ] Generate explainable model insights.
+
+### Stage 5 – Interactive Dashboard
+
+- [ ] Develop Streamlit dashboard.
+- [ ] Integrate clustering results.
+- [ ] Display demand forecasts.
+- [ ] Display anomaly alerts.
+- [ ] Generate analytical reports.
+
+## Technology Stack
+
+- **Language:** Python
+- **Data Processing:** Pandas, NumPy
+- **Machine Learning:** Scikit-learn
+- **Time-Series Analysis:** tslearn
+- **Forecasting:** LightGBM
+- **Explainable AI:** SHAP
+- **Visualization:** Matplotlib, Seaborn, Plotly
+- **Dashboard:** Streamlit
+- **Version Control:** Git and GitHub
+
+## Dataset
+
+The project uses anonymized smart-meter consumption data.
+
+Expected data fields include:
+
+- Meter ID
+- Timestamp
+- Electricity consumption (kWh)
+- Voltage readings
+- Feeder and Distribution Transformer mapping
+- Temperature and humidity (if available)
+
+## Expected Outcome
+
+An AI-powered analytics platform that helps electricity distribution companies:
+
+- Understand consumer electricity usage.
+- Identify high evening-load consumer groups.
+- Forecast future electricity demand.
+- Detect abnormal consumption patterns.
+- Support targeted demand-response planning.
+
+## Privacy and Responsible AI
+
+- Use anonymized meter identifiers.
+- Avoid exposing personally identifiable information.
+- Provide explainable model outputs.
+- Keep human approval mandatory before operational or consumer-impacting actions.
+
+---

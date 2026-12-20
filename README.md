@@ -62,10 +62,10 @@ We are developing a web-based analytics platform with the following modules:
 
 ### Stage 3 – Demand Forecasting
 
-- [ ] Prepare historical consumption features.
-- [ ] Train LightGBM forecasting model.
-- [ ] Predict evening peak demand.
-- [ ] Evaluate forecasting performance.
+- [x] Prepare historical consumption features.
+- [x] Train LightGBM forecasting model.
+- [x] Predict evening peak demand.
+- [x] Evaluate forecasting performance.
 
 ### Stage 4 – Explainable AI
 

@@ -1,0 +1,256 @@
+tree
+version=v4
+num_class=1
+num_tree_per_iteration=1
+label_index=0
+max_feature_idx=28
+objective=regression
+feature_names=day_mean day_std day_max day_min day_median day_q75 afternoon_mean afternoon_max late_afternoon_mean late_afternoon_max day_temp_mean day_humidity_mean day_wind_mean eve_max_lag_1d eve_max_lag_2d eve_max_lag_3d eve_max_lag_7d eve_mean_lag_1d eve_std_lag_1d eve_min_lag_1d eve_max_roll3_mean eve_max_roll7_mean eve_max_roll7_std eve_max_roll7_max eve_mean_roll7_mean day_of_week is_weekend dow_sin dow_cos
+feature_infos=[0.31104228493059977:0.44356392409096618] [0.1136384233001002:0.21215435361622514] [0.5702863191193599:1] [0:0.1703986974771679] [0.30038467690523746:0.44977284139767604] [0.40664985186965902:0.57692218280436591] [0.26596048880434242:0.48143225949832597] [0.43229798025831417:0.90718459464081036] [0.19386742821823813:0.54191997128220359] [0.35091355488074699:0.90718459464081036] [0.46345159565947558:0.57757953220463831] [0.41634955483414032:0.56720536147039535] [0.4121827283083197:0.51504921969635942] [0.45010056881042321:0.89795808894333251] [0.45010056881042321:0.89795808894333251] [0.45010056881042321:0.89795808894333251] [0.45010056881042321:0.89795808894333251] [0.25211945077085729:0.50570481409033974] [0.073789697966197193:0.25521467253824098] [0:0.30760042946933969] [0.51052425804028967:0.74574382904059888] [0.56215427046160404:0.68001758187716577] [0.04380450702045028:0.1429644169858674] [0.66659731736757011:0.89795808894333251] [0.33440868158562331:0.43033022121142422] [0:6] [0:1] [-0.97492791218182362:0.97492791218182362] [-0.90096886790241903:1]
+tree_sizes=317 320 319 320 319 320
+
+Tree=0
+num_leaves=2
+num_cat=0
+split_feature=9
+split_gain=0.000471012
+threshold=0.56727817182492546
+decision_type=2
+left_child=-1
+right_child=-2
+leaf_value=0.61549809419815482 0.61563013597311533
+leaf_weight=30 52
+leaf_count=30 52
+internal_value=0.615578
+internal_weight=82
+internal_count=82
+is_linear=0
+shrinkage=1
+
+
+Tree=1
+num_leaves=2
+num_cat=0
+split_feature=9
+split_gain=0.000449095
+threshold=0.56727817182492546
+decision_type=2
+left_child=-1
+right_child=-2
+leaf_value=-7.8454854228766639e-05 5.0478220000623852e-05
+leaf_weight=30 52
+leaf_count=30 52
+internal_value=0
+internal_weight=82
+internal_count=82
+is_linear=0
+shrinkage=0.03
+
+
+Tree=2
+num_leaves=2
+num_cat=0
+split_feature=9
+split_gain=0.000428201
+threshold=0.56727817182492546
+decision_type=2
+left_child=-1
+right_child=-2
+leaf_value=-7.6689625246217468e-05 4.920811522101904e-05
+leaf_weight=30 52
+leaf_count=30 52
+internal_value=0
+internal_weight=82
+internal_count=82
+is_linear=0
+shrinkage=0.03
+
+
+Tree=3
+num_leaves=2
+num_cat=0
+split_feature=9
+split_gain=0.000408282
+threshold=0.56727817182492546
+decision_type=2
+left_child=-1
+right_child=-2
+leaf_value=-7.4964075713069179e-05 4.7969957438087269e-05
+leaf_weight=30 52
+leaf_count=30 52
+internal_value=0
+internal_weight=82
+internal_count=82
+is_linear=0
+shrinkage=0.03
+
+
+Tree=4
+num_leaves=2
+num_cat=0
+split_feature=9
+split_gain=0.000389293
+threshold=0.56727817182492546
+decision_type=2
+left_child=-1
+right_child=-2
+leaf_value=-7.327739088214002e-05 4.6763017486345257e-05
+leaf_weight=30 52
+leaf_count=30 52
+internal_value=0
+internal_weight=82
+internal_count=82
+is_linear=0
+shrinkage=0.03
+
+
+Tree=5
+num_leaves=2
+num_cat=0
+split_feature=9
+split_gain=0.000371189
+threshold=0.56727817182492546
+decision_type=2
+left_child=-1
+right_child=-2
+leaf_value=-7.1628637699177493e-05 4.5586377945578385e-05
+leaf_weight=30 52
+leaf_count=30 52
+internal_value=0
+internal_weight=82
+internal_count=82
+is_linear=0
+shrinkage=0.03
+
+
+end of trees
+
+feature_importances:
+late_afternoon_max=6
+
+parameters:
+[boosting: gbdt]
+[objective: regression]
+[metric: l2]
+[tree_learner: serial]
+[device_type: cpu]
+[data_sample_strategy: bagging]
+[data: ]
+[valid: ]
+[num_iterations: 10]
+[learning_rate: 0.03]
+[num_leaves: 7]
+[num_threads: 1]
+[seed: 42]
+[deterministic: 0]
+[force_col_wise: 0]
+[force_row_wise: 0]
+[histogram_pool_size: -1]
+[max_depth: -1]
+[min_data_in_leaf: 15]
+[min_sum_hessian_in_leaf: 0.001]
+[bagging_fraction: 0.8]
+[pos_bagging_fraction: 1]
+[neg_bagging_fraction: 1]
+[bagging_freq: 0]
+[bagging_seed: 400]
+[bagging_by_query: 0]
+[feature_fraction: 0.7]
+[feature_fraction_bynode: 1]
+[feature_fraction_seed: 30056]
+[extra_trees: 0]
+[extra_seed: 12879]
+[early_stopping_round: 0]
+[early_stopping_min_delta: 0]
+[first_metric_only: 0]
+[max_delta_step: 0]
+[lambda_l1: 1]
+[lambda_l2: 10]
+[linear_lambda: 0]
+[min_gain_to_split: 0]
+[drop_rate: 0.1]
+[max_drop: 50]
+[skip_drop: 0.5]
+[xgboost_dart_mode: 0]
+[uniform_drop: 0]
+[drop_seed: 17869]
+[top_rate: 0.2]
+[other_rate: 0.1]
+[min_data_per_group: 100]
+[max_cat_threshold: 32]
+[cat_l2: 10]
+[cat_smooth: 10]
+[max_cat_to_onehot: 4]
+[top_k: 20]
+[monotone_constraints: ]
+[monotone_constraints_method: basic]
+[monotone_penalty: 0]
+[feature_contri: ]
+[forcedsplits_filename: ]
+[refit_decay_rate: 0.9]
+[cegb_tradeoff: 1]
+[cegb_penalty_split: 0]
+[cegb_penalty_feature_lazy: ]
+[cegb_penalty_feature_coupled: ]
+[path_smooth: 0]
+[interaction_constraints: ]
+[verbosity: -1]
+[saved_feature_importance_type: 0]
+[use_quantized_grad: 0]
+[num_grad_quant_bins: 4]
+[quant_train_renew_leaf: 0]
+[stochastic_rounding: 1]
+[linear_tree: 0]
+[max_bin: 255]
+[max_bin_by_feature: ]
+[min_data_in_bin: 3]
+[bin_construct_sample_cnt: 200000]
+[data_random_seed: 175]
+[is_enable_sparse: 1]
+[enable_bundle: 1]
+[use_missing: 1]
+[zero_as_missing: 0]
+[feature_pre_filter: 1]
+[pre_partition: 0]
+[two_round: 0]
+[header: 0]
+[label_column: ]
+[weight_column: ]
+[group_column: ]
+[ignore_column: ]
+[categorical_feature: ]
+[forcedbins_filename: ]
+[precise_float_parser: 0]
+[parser_config_file: ]
+[objective_seed: 16083]
+[num_class: 1]
+[is_unbalance: 0]
+[scale_pos_weight: 1]
+[sigmoid: 1]
+[boost_from_average: 1]
+[reg_sqrt: 0]
+[alpha: 0.9]
+[fair_c: 1]
+[poisson_max_delta_step: 0.7]
+[tweedie_variance_power: 1.5]
+[lambdarank_truncation_level: 30]
+[lambdarank_norm: 1]
+[label_gain: ]
+[lambdarank_position_bias_regularization: 0]
+[eval_at: ]
+[multi_error_top_k: 1]
+[auc_mu_weights: ]
+[num_machines: 1]
+[local_listen_port: 12400]
+[time_out: 120]
+[machine_list_filename: ]
+[machines: ]
+[gpu_platform_id: -1]
+[gpu_device_id: -1]
+[gpu_device_id_list: ]
+[gpu_use_dp: 0]
+[num_gpu: 1]
+
+end of parameters
+
+pandas_categorical:[]

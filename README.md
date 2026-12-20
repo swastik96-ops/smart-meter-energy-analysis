@@ -16,15 +16,15 @@ Our project aims to analyse smart meter consumption data using Machine Learning 
 
 We are developing a web-based analytics platform with the following modules:
 
-| Module | Technology / Approach |
-|---|---|
-| Data preprocessing | Pandas, NumPy |
+| Module                 | Technology / Approach   |
+| ---------------------- | ----------------------- |
+| Data preprocessing     | Pandas, NumPy           |
 | Missing-value handling | KNN / Spline Imputation |
-| Consumer clustering | K-Means + DTW |
-| Demand forecasting | LightGBM |
-| Model explainability | SHAP |
-| Data visualization | Plotly |
-| Dashboard | Streamlit |
+| Consumer clustering    | K-Means + DTW           |
+| Demand forecasting     | LightGBM                |
+| Model explainability   | SHAP                    |
+| Data visualization     | Plotly                  |
+| Dashboard              | Streamlit               |
 
 ## Project Workflow
 

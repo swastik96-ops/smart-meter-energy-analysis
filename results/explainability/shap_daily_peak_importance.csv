@@ -1,0 +1,30 @@
+feature,readable_label,mean_abs_shap,max_abs_shap,lgb_gain_importance,lgb_split_importance
+late_afternoon_max,Late-Afternoon Peak (15:00–17:30),0.00035390115569822075,0.0004737466638380692,0.002517072018235922,6
+day_std,day_std,0.0,0.0,0.0,0
+day_max,day_max,0.0,0.0,0.0,0
+day_min,day_min,0.0,0.0,0.0,0
+day_mean,day_mean,0.0,0.0,0.0,0
+day_median,day_median,0.0,0.0,0.0,0
+day_q75,day_q75,0.0,0.0,0.0,0
+afternoon_max,afternoon_max,0.0,0.0,0.0,0
+afternoon_mean,afternoon_mean,0.0,0.0,0.0,0
+late_afternoon_mean,late_afternoon_mean,0.0,0.0,0.0,0
+day_temp_mean,day_temp_mean,0.0,0.0,0.0,0
+day_humidity_mean,day_humidity_mean,0.0,0.0,0.0,0
+day_wind_mean,day_wind_mean,0.0,0.0,0.0,0
+eve_max_lag_1d,eve_max_lag_1d,0.0,0.0,0.0,0
+eve_max_lag_2d,eve_max_lag_2d,0.0,0.0,0.0,0
+eve_max_lag_3d,eve_max_lag_3d,0.0,0.0,0.0,0
+eve_max_lag_7d,eve_max_lag_7d,0.0,0.0,0.0,0
+eve_mean_lag_1d,eve_mean_lag_1d,0.0,0.0,0.0,0
+eve_std_lag_1d,eve_std_lag_1d,0.0,0.0,0.0,0
+eve_min_lag_1d,eve_min_lag_1d,0.0,0.0,0.0,0
+eve_max_roll3_mean,eve_max_roll3_mean,0.0,0.0,0.0,0
+eve_max_roll7_mean,eve_max_roll7_mean,0.0,0.0,0.0,0
+eve_max_roll7_std,eve_max_roll7_std,0.0,0.0,0.0,0
+eve_max_roll7_max,eve_max_roll7_max,0.0,0.0,0.0,0
+eve_mean_roll7_mean,eve_mean_roll7_mean,0.0,0.0,0.0,0
+day_of_week,Day of Week,0.0,0.0,0.0,0
+is_weekend,Weekend Indicator,0.0,0.0,0.0,0
+dow_sin,Weekly Cycle (sin),0.0,0.0,0.0,0
+dow_cos,Weekly Cycle (cos),0.0,0.0,0.0,0

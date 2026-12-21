@@ -69,9 +69,11 @@ We are developing a web-based analytics platform with the following modules:
 
 ### Stage 4 – Explainable AI
 
-- [ ] Integrate SHAP.
-- [ ] Identify important demand-driving features.
-- [ ] Generate explainable model insights.
+- [x] Integrate SHAP.
+- [x] Identify important demand-driving features.
+- [x] Generate explainable model insights.
+
+> **SHAP Script & Outputs:** Run `python notebook/shap_explainability.py` to compute exact TreeSHAP explanations for the Stage 3 LightGBM models, generate attribution reports under `results/explainability/`, and save visualizations under `results/visualizations/` (global importance, beeswarm, demand-increase lift decomposition, peak waterfall, and top-6 dependence plots). See [results/explainability/shap_insights_report.md](results/explainability/shap_insights_report.md) for findings and model-validity caveats.
 
 ### Stage 5 – Interactive Dashboard
 

@@ -77,11 +77,17 @@ We are developing a web-based analytics platform with the following modules:
 
 ### Stage 5 – Interactive Dashboard
 
-- [ ] Develop Streamlit dashboard.
-- [ ] Integrate clustering results.
-- [ ] Display demand forecasts.
-- [ ] Display anomaly alerts.
-- [ ] Generate analytical reports.
+- [x] Develop Streamlit dashboard.
+- [x] Integrate clustering results.
+- [x] Display demand forecasts.
+- [x] Display anomaly alerts.
+- [x] Generate analytical reports.
+
+> **Launch Dashboard:**
+> ```bash
+> .\.venv\Scripts\python.exe -m streamlit run app.py
+> ```
+> Connects [dashboard_data.py](dashboard_data.py) and [app.py](app.py) to K-Means & DTW usage groups, LightGBM evening peak forecasts (with live What-If inference and CRLF-safe model loading), TreeSHAP explanations, configurable anomaly/surge alerts, and downloadable Markdown, printable HTML, JSON, and CSV reports.
 
 ## Technology Stack
 

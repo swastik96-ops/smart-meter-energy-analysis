@@ -1,17 +1,3 @@
-"""Stage 4: Explainable AI — SHAP Analysis for LightGBM Evening Demand Forecasting.
-
-Integrates exact TreeSHAP explanations for the Stage 3 LightGBM forecasting models:
-1. Evening_Interval_30min (53 strictly causal features, 18:00-21:30 slots)
-2. Daily_Evening_Peak_Max (29 pre-18:00 features, daily max of 18:00-21:30)
-
-Produces:
-- Global most influential factors (ranked by Mean |SHAP| and compared against Gain importance)
-- Directional analysis of why predicted demand increases (peak vs low intervals,
-  largest test-set surge, feature-group contributions, and single-slot waterfall)
-- Non-linear SHAP dependence plots for the top 6 drivers
-- Reusable CSVs (including per-interval test SHAP values) for the Stage 5 Streamlit dashboard
-- A concise Markdown insights report with scientific transparency caveats
-"""
 
 import argparse
 import sys
@@ -105,11 +91,6 @@ def feature_category(feature: str) -> str:
 
 
 def load_booster_normalized(model_path: Path) -> lgb.Booster:
-    """Load a LightGBM text model, normalizing Windows CRLF endings to LF.
-
-    LightGBM's `tree_sizes` header stores byte offsets assuming LF line endings;
-    CRLF conversion (e.g., via Git autocrlf on Windows) otherwise triggers a format error.
-    """
     raw = model_path.read_text(encoding="utf-8").replace("\r\n", "\n")
     return lgb.Booster(model_str=raw)
 
@@ -118,7 +99,6 @@ def prepare_interval_model_and_data(
     input_path: Path,
     model_path: Path | None = None,
 ) -> tuple[lgb.Booster, pd.DataFrame, list[str], dict]:
-    """Load saved evening interval booster if available, else train with Stage 3 pipeline."""
     df = lgf.load_and_validate_data(str(input_path))
     eve_df, feature_cols = lgf.build_evening_interval_features(df)
     eve_df["split"] = lgf.assign_chronological_splits(eve_df["Date"])
@@ -191,7 +171,6 @@ def compute_global_importance(
     test_mask: np.ndarray,
     feature_cols: list[str],
 ) -> pd.DataFrame:
-    """Summarize global SHAP importance, directionality, and compare to LightGBM gain."""
     gain = booster.feature_importance(importance_type="gain")
     split_imp = booster.feature_importance(importance_type="split")
 
@@ -240,7 +219,6 @@ def compute_demand_increase_drivers(
     feature_cols: list[str],
     base_value: float,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
-    """Explain why predicted demand rises: High vs Low intervals, largest test jump, peak slot."""
     preds = eve_df["pred_lightgbm"].to_numpy()
     q80 = float(np.quantile(preds, 0.80))
     q20 = float(np.quantile(preds, 0.20))
@@ -323,7 +301,6 @@ def compute_demand_increase_drivers(
 
 
 def analyze_daily_peak_model(daily_model_path: Path, daily_features_path: Path) -> tuple[pd.DataFrame, dict]:
-    """Run TreeSHAP on the saved Stage 3 Daily_Evening_Peak_Max LightGBM model."""
     booster = load_booster_normalized(daily_model_path)
     daily_df = pd.read_csv(daily_features_path)
     feats = booster.feature_name()
@@ -357,7 +334,6 @@ def analyze_daily_peak_model(daily_model_path: Path, daily_features_path: Path) 
 
 
 def plot_top_influential_factors(imp_df: pd.DataFrame, out_path: Path, top_n: int = 15) -> None:
-    """Two-panel chart: Top factors by Mean |SHAP| (colored by category) + SHAP vs Gain rank."""
     top = imp_df.head(top_n).iloc[::-1].copy()
     fig, axes = plt.subplots(1, 2, figsize=(14.5, 7.2), gridspec_kw={"width_ratios": [1.55, 1.0]})
 
@@ -408,7 +384,6 @@ def plot_top_influential_factors(imp_df: pd.DataFrame, out_path: Path, top_n: in
 
 
 def plot_beeswarm(shap_explanation: shap.Explanation, out_path: Path, max_display: int = 15) -> None:
-    """Save SHAP beeswarm plot with human-readable feature labels."""
     renamed = shap.Explanation(
         values=shap_explanation.values,
         base_values=shap_explanation.base_values,
@@ -418,7 +393,6 @@ def plot_beeswarm(shap_explanation: shap.Explanation, out_path: Path, max_displa
     plt.figure(figsize=(11, 7.2))
     shap.plots.beeswarm(renamed, max_display=max_display, show=False)
     plt.title(
-        "SHAP Beeswarm: How High/Low Feature Values Push Evening Demand Forecasts Up or Down",
         fontsize=12,
         pad=14,
     )
@@ -435,7 +409,6 @@ def plot_why_demand_increases(
     summary_ctx: dict,
     out_path: Path,
 ) -> None:
-    """Executive multi-panel visualization showing why predicted evening demand increases."""
     fig = plt.figure(figsize=(14.5, 9.2))
     gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.15], hspace=0.38, wspace=0.30)
 
@@ -533,7 +506,6 @@ def plot_peak_waterfall(
     out_path: Path,
     max_display: int = 12,
 ) -> None:
-    """Plot exact additive SHAP waterfall (4-decimal precision) for the peak test forecast."""
     idx = summary_ctx["peak_test_idx"]
     vals = shap_explanation.values[idx]
     data_row = shap_explanation.data[idx]
@@ -612,7 +584,6 @@ def plot_dependence_grid(
     out_path: Path,
     n_features: int = 6,
 ) -> None:
-    """2x3 dependence scatter plots showing exact feature ranges driving demand up or down."""
     top_feats = imp_df["feature"].head(n_features).tolist()
     feat_to_idx = {c: i for i, c in enumerate(X.columns)}
 
@@ -640,7 +611,6 @@ def plot_dependence_grid(
         ax.grid(True, alpha=0.25)
 
     fig.suptitle(
-        "SHAP Dependence Plots: Top 6 Factors — Red (>0) Increases Demand Forecast, Blue (<0) Decreases It",
         fontsize=13,
         y=0.99,
     )
@@ -660,7 +630,6 @@ def write_insights_report(
     additivity_err: float,
     eve_df: pd.DataFrame,
 ) -> None:
-    """Write a concise, transparent Markdown report of SHAP insights."""
     train_mean = float(eve_df.loc[eve_df["split"] == "train", "Electricity_Consumed"].mean())
     val_mean = float(eve_df.loc[eve_df["split"] == "val", "Electricity_Consumed"].mean())
     test_mean = float(eve_df.loc[eve_df["split"] == "test", "Electricity_Consumed"].mean())
@@ -680,7 +649,6 @@ def write_insights_report(
     ].to_string(index=False)
 
     lines = [
-        "# Stage 4 — SHAP Explainability Insights",
         "",
         "## 1. Executive Summary",
         "",

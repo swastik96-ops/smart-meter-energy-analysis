@@ -1,20 +1,4 @@
-"""Stage 3: Demand Forecasting — Evening Peak Demand Prediction with LightGBM.
 
-Prepares strictly causal (leak-free) historical consumption features from the
-30-minute smart meter dataset, trains and tunes LightGBM regressors on a
-chronological train/validation/test split, compares against naive and linear
-baselines, and evaluates evening peak-window (18:00-21:30) forecasting accuracy.
-
-Important leakage safeguards documented by EDA:
-- `Avg_Past_Consumption` at time t correlates 1.0000 with Electricity_Consumed.rolling(10).mean(),
-  so it includes y[t]. Only `Avg_Past_Consumption.shift(1)` is used.
-- `KMeans_Cluster` was fitted using Electricity_Consumed[t] (and scaled globally).
-  Excluded from forecasting features.
-- `DTW_Group` was clustered across full daily profiles (including evening hours).
-  Excluded from forecasting features.
-- `Anomaly_Label` at time t reflects y[t]. Excluded from features and used only
-  for post-hoc slice-based error analysis.
-"""
 
 import argparse
 from pathlib import Path
@@ -35,7 +19,6 @@ RANDOM_STATE = 42
 
 
 def load_and_validate_data(input_path: str) -> pd.DataFrame:
-    """Load smart meter CSV, validate schema, sort chronologically, and audit quality."""
     required = [
         "Timestamp",
         "Electricity_Consumed",
@@ -79,7 +62,6 @@ def load_and_validate_data(input_path: str) -> pd.DataFrame:
 
 
 def verify_leakage_audit(df: pd.DataFrame) -> None:
-    """Confirm Avg_Past_Consumption includes current observation y[t]."""
     y = df["Electricity_Consumed"]
     corr_incl = df["Avg_Past_Consumption"].corr(y.rolling(10).mean())
     corr_excl = df["Avg_Past_Consumption"].corr(y.shift(1).rolling(10).mean())
@@ -92,7 +74,6 @@ def verify_leakage_audit(df: pd.DataFrame) -> None:
 
 
 def build_evening_interval_features(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
-    """Create strictly causal half-hourly features and return evening window rows."""
     feat = df.copy()
     y_prev = feat["Electricity_Consumed"].shift(1)
 
@@ -184,7 +165,6 @@ def build_evening_interval_features(df: pd.DataFrame) -> tuple[pd.DataFrame, lis
 
 
 def build_daily_evening_peak_features(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
-    """Build day-level pre-18:00 features to predict each day's evening peak (max 18:00-21:30)."""
     eve_raw = df[df["Hour"].isin(EVENING_HOURS)].copy()
     complete_dates = eve_raw.groupby("Date").size()
     complete_dates = complete_dates[complete_dates == 8].index
@@ -288,7 +268,6 @@ def assign_chronological_splits(dates: pd.Series, train_frac: float = 0.70, val_
 
 
 def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
-    """Compute regression accuracy metrics suitable for [0, 1] scaled load with zeros."""
     y_true = np.asarray(y_true, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)
     mae = float(mean_absolute_error(y_true, y_pred))
@@ -319,7 +298,6 @@ def bootstrap_ci(
     alpha: float = 0.05,
     seed: int = RANDOM_STATE,
 ) -> tuple[float, float]:
-    """Compute percentile bootstrap confidence interval for a metric."""
     rng = np.random.default_rng(seed)
     n = len(y_true)
     scores = np.empty(n_boot, dtype=float)
@@ -338,7 +316,6 @@ def tune_lightgbm(
     y_val: pd.Series,
     param_grid: list[dict],
 ) -> tuple[dict, int, float, lgb.LGBMRegressor]:
-    """Select regularized LightGBM hyperparameters using validation RMSE and early stopping."""
     best_rmse = float("inf")
     best_params = None
     best_iter = 50
@@ -382,7 +359,6 @@ def evaluate_task(
     param_grid: list[dict],
     date_col: str = "Date",
 ) -> dict:
-    """Run baselines, Ridge, and tuned LightGBM on identical chronological splits."""
     train = df_task[df_task["split"] == "train"]
     val = df_task[df_task["split"] == "val"]
     test = df_task[df_task["split"] == "test"]
@@ -511,7 +487,6 @@ def evaluate_task(
 
 
 def print_slice_analysis(interval_preds: pd.DataFrame) -> None:
-    """Report slice-based test error breakdown for LightGBM evening interval predictions."""
     test_p = interval_preds[interval_preds["split"] == "test"].copy()
     test_p["abs_err"] = (test_p["actual"] - test_p["pred_lightgbm"]).abs()
     test_p["sq_err"] = (test_p["actual"] - test_p["pred_lightgbm"]) ** 2
@@ -533,7 +508,6 @@ def print_slice_analysis(interval_preds: pd.DataFrame) -> None:
 
 
 def plot_evening_forecast(interval_preds: pd.DataFrame, daily_preds: pd.DataFrame, out_path: Path) -> None:
-    """Plot actual vs LightGBM and baselines across val/test evening intervals and daily peaks."""
     fig, axes = plt.subplots(2, 1, figsize=(13, 8.5))
 
     # Top: half-hourly evening intervals (test set + last few val days)
@@ -581,7 +555,6 @@ def plot_evening_forecast(interval_preds: pd.DataFrame, daily_preds: pd.DataFram
 
 
 def plot_residuals_and_scatter(interval_preds: pd.DataFrame, out_path: Path) -> None:
-    """Create 2x2 diagnostic figure on held-out test set evening intervals."""
     test_p = interval_preds[interval_preds["split"] == "test"].copy()
     y_true = test_p["actual"].to_numpy()
     y_pred = test_p["pred_lightgbm"].to_numpy()
@@ -636,7 +609,6 @@ def plot_residuals_and_scatter(interval_preds: pd.DataFrame, out_path: Path) -> 
 
 
 def plot_feature_importance(importance_df: pd.DataFrame, out_path: Path, top_n: int = 20) -> None:
-    """Plot horizontal bar chart of top LightGBM gain importances."""
     top = importance_df.head(top_n).iloc[::-1]
     fig, ax = plt.subplots(figsize=(10, 6.8))
     ax.barh(top["Feature"], top["Gain_Importance"], color="#2563eb", alpha=0.88)
@@ -652,7 +624,6 @@ def plot_feature_importance(importance_df: pd.DataFrame, out_path: Path, top_n: 
 
 
 def plot_daily_peak_test_bars(daily_preds: pd.DataFrame, out_path: Path) -> None:
-    """Compare actual vs predicted daily evening peak (max) on held-out test days."""
     test_dp = daily_preds[daily_preds["split"] == "test"].copy().reset_index(drop=True)
     x = np.arange(len(test_dp))
     width = 0.27
@@ -689,7 +660,6 @@ def main() -> None:
     df = load_and_validate_data(args.input)
     verify_leakage_audit(df)
 
-    # 1. Prepare leak-free historical consumption features
     eve_df, interval_features = build_evening_interval_features(df)
     eve_df["split"] = assign_chronological_splits(eve_df["Date"])
 
@@ -699,12 +669,10 @@ def main() -> None:
     eve_df.to_csv(out_dir / "evening_peak_features.csv", index=False)
     daily_df.to_csv(out_dir / "daily_evening_peak_features.csv", index=False)
 
-    # Check target stability across chronological splits
     print("=== Chronological Split Target Summary (Evening Intervals) ===")
     print(eve_df.groupby("split")["Electricity_Consumed"].agg(["count", "mean", "std", "min", "max"]).loc[["train", "val", "test"]].to_string())
     print()
 
-    # 2. Train & tune LightGBM — Task A: Half-hourly evening peak window (18:00-21:30)
     interval_grid = [
         {"learning_rate": 0.03, "num_leaves": 7, "min_child_samples": 20, "subsample": 0.8, "colsample_bytree": 0.8, "reg_alpha": 0.1, "reg_lambda": 1.0},
         {"learning_rate": 0.03, "num_leaves": 15, "min_child_samples": 25, "subsample": 0.8, "colsample_bytree": 0.7, "reg_alpha": 0.5, "reg_lambda": 5.0},
@@ -721,7 +689,6 @@ def main() -> None:
         param_grid=interval_grid,
     )
 
-    # 3. Train & tune LightGBM — Task B: Direct daily evening peak (max of 18:00-21:30)
     daily_grid = [
         {"learning_rate": 0.03, "num_leaves": 4, "min_child_samples": 12, "subsample": 0.8, "colsample_bytree": 0.7, "reg_alpha": 0.5, "reg_lambda": 5.0},
         {"learning_rate": 0.03, "num_leaves": 7, "min_child_samples": 15, "subsample": 0.8, "colsample_bytree": 0.7, "reg_alpha": 1.0, "reg_lambda": 10.0},
@@ -737,7 +704,6 @@ def main() -> None:
         param_grid=daily_grid,
     )
 
-    # 4. Also check peak-derived accuracy from aggregating Task A's 8 half-hour forecasts
     agg_peak_test = (
         interval_res["preds_df"][interval_res["preds_df"]["split"] == "test"]
         .groupby("Date")
@@ -750,10 +716,8 @@ def main() -> None:
     print(f"Evening Load Mean (from 8 slots): MAE={agg_mean_metrics['MAE']:.4f}, RMSE={agg_mean_metrics['RMSE']:.4f}, Bias={agg_mean_metrics['Bias']:+.4f}")
     print("(Note: max of point-mean forecasts systematically under-predicts stochastic peak spikes.)\n")
 
-    # 5. Slice-based error analysis on test set
     print_slice_analysis(interval_res["preds_df"])
 
-    # 6. Export CSVs, models, and diagnostic charts
     all_metrics = pd.concat([interval_res["metrics_df"], daily_res["metrics_df"]], ignore_index=True)
     all_metrics.to_csv(out_dir / "lightgbm_evaluation_metrics.csv", index=False)
 

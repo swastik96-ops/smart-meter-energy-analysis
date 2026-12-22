@@ -93,38 +93,114 @@ KPI_ICONS = {
 st.html(
     """
     <style>
-    /* Global mint surface & card styling matching dashboard/index.html */
-    .ea-topbar {
-        background: linear-gradient(90deg, #4e9251 0%, #5ea35c 100%);
-        color: #ffffff;
-        border-radius: 12px;
-        padding: 0.72rem 1.35rem;
+    :root {
+        --ea-bg: #eef7ef;
+        --ea-surface: #ffffff;
+        --ea-nav-start: #4e9251;
+        --ea-nav-end: #5ea35c;
+        --ea-green: #58b35a;
+        --ea-green-soft: #96e799;
+        --ea-green-pale: #daf7de;
+        --ea-green-dark: #164b1d;
+        --ea-green-text: #1f7a30;
+        --ea-orange: #f4a059;
+        --ea-text: #1d2939;
+        --ea-muted: #667085;
+        --ea-border: #e5ece6;
+        --ea-shadow: 0 4px 16px rgba(24, 58, 30, 0.065);
+        --ea-shadow-hover: 0 8px 22px rgba(24, 58, 30, 0.10);
+        --ea-radius: 14px;
+    }
+
+    /* Full-canvas mint-white background matching dashboard/index.html */
+    html, body,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stAppViewContainer"] > .main,
+    [data-testid="stMain"] {
+        background-color: var(--ea-bg) !important;
+        color: var(--ea-text) !important;
+        font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* Blend Streamlit top header seamlessly into mint canvas */
+    header[data-testid="stHeader"] {
+        background-color: var(--ea-bg) !important;
+        border-bottom: none !important;
+        height: 2.4rem !important;
+    }
+    [data-testid="stToolbar"] {
+        top: 0.25rem !important;
+        right: 0.75rem !important;
+    }
+    [data-testid="stDecoration"] {
+        background: linear-gradient(90deg, #4e9251 0%, #5ea35c 100%) !important;
+        height: 3px !important;
+    }
+
+    /* Match HTML .container max-width & crisp spacing */
+    [data-testid="stMainBlockContainer"],
+    .block-container {
+        max-width: 1400px !important;
+        padding-top: 0.5rem !important;
+        padding-bottom: 2.2rem !important;
+        padding-left: 1.5rem !important;
+        padding-right: 1.5rem !important;
+    }
+
+    /* Sidebar clean white + green polish */
+    [data-testid="stSidebar"] {
+        background-color: #ffffff !important;
+        border-right: 1px solid #dce8dd !important;
+        box-shadow: 2px 0 14px rgba(24, 58, 30, 0.05) !important;
+    }
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3 {
+        color: #164b1d !important;
+    }
+
+    /* Top green gradient bar fused with navigation strip */
+    .st-key-top_shell {
+        background: linear-gradient(90deg, var(--ea-nav-start) 0%, var(--ea-nav-end) 100%) !important;
+        border-radius: 14px !important;
+        padding: 0.55rem 1.25rem 0.65rem !important;
+        box-shadow: 0 3px 12px rgba(34, 80, 38, 0.18) !important;
+        margin-bottom: 0.9rem !important;
+        gap: 0.35rem !important;
+    }
+    .ea-topbar-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
-        box-shadow: 0 3px 12px rgba(34, 80, 38, 0.16);
-        margin-bottom: 0.85rem;
+        color: #ffffff;
+        padding-bottom: 0.25rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     }
     .ea-brand {
         display: flex;
         align-items: center;
-        gap: 0.55rem;
+        gap: 0.52rem;
         font-weight: 700;
         font-size: 1.12rem;
-        letter-spacing: -0.01em;
+        letter-spacing: -0.015em;
+        color: #ffffff;
+        white-space: nowrap;
     }
     .ea-nav-hint {
-        font-size: 0.8rem;
-        color: rgba(255, 255, 255, 0.88);
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.9);
         font-weight: 500;
+        text-align: center;
     }
     .ea-profile {
         display: flex;
         align-items: center;
-        gap: 0.55rem;
-        font-size: 0.84rem;
+        gap: 0.52rem;
+        font-size: 0.82rem;
         font-weight: 600;
+        color: #ffffff;
         white-space: nowrap;
     }
     .ea-avatar {
@@ -132,7 +208,7 @@ st.html(
         height: 30px;
         border-radius: 50%;
         background: #ffffff;
-        color: #4e9251;
+        color: var(--ea-nav-start);
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -141,14 +217,52 @@ st.html(
         box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
     }
 
-    /* Header card */
+    /* Style top segmented-control nav inside green shell to match HTML .nav-btn */
+    .st-key-top_shell [data-baseweb="button-group"],
+    .st-key-top_shell div[role="radiogroup"] {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        gap: 6px !important;
+        padding: 0.15rem 0 0 !important;
+        flex-wrap: wrap !important;
+    }
+    .st-key-top_shell [data-testid="stBaseButton-segmented_control"],
+    .st-key-top_shell button[kind="segmented_control"] {
+        background: rgba(255, 255, 255, 0.08) !important;
+        color: rgba(255, 255, 255, 0.92) !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        border-radius: 8px !important;
+        font-size: 0.82rem !important;
+        font-weight: 500 !important;
+        padding: 0.36rem 0.9rem !important;
+        transition: all 0.15s ease !important;
+    }
+    .st-key-top_shell [data-testid="stBaseButton-segmented_control"]:hover,
+    .st-key-top_shell button[kind="segmented_control"]:hover {
+        background: rgba(255, 255, 255, 0.2) !important;
+        color: #ffffff !important;
+    }
+    .st-key-top_shell [data-testid="stBaseButton-segmented_controlActive"],
+    .st-key-top_shell button[kind="segmented_controlActive"],
+    .st-key-top_shell button[aria-checked="true"],
+    .st-key-top_shell button[aria-pressed="true"] {
+        background: #ffffff !important;
+        color: #1f6b29 !important;
+        border: 1px solid #ffffff !important;
+        font-weight: 700 !important;
+        box-shadow: 0 2px 6px rgba(15, 50, 20, 0.18) !important;
+    }
+
+    /* White Header Card */
     .st-key-header_card {
-        background: #ffffff;
-        border-radius: 14px;
-        padding: 0.9rem 1.3rem;
-        box-shadow: 0 4px 16px rgba(24, 58, 30, 0.065);
-        border: 1px solid rgba(88, 179, 90, 0.14);
-        margin-bottom: 0.75rem;
+        background: var(--ea-surface) !important;
+        border-radius: var(--ea-radius) !important;
+        padding: 0.95rem 1.35rem !important;
+        box-shadow: var(--ea-shadow) !important;
+        border: 1px solid rgba(88, 179, 90, 0.16) !important;
+        border-left: 4px solid var(--ea-green) !important;
+        margin-bottom: 0.9rem !important;
     }
     .ea-header-wrap {
         display: flex;
@@ -156,31 +270,38 @@ st.html(
         gap: 0.8rem;
     }
     .ea-brain-icon {
-        color: #5963d9;
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        background: var(--ea-green-pale);
+        color: var(--ea-green-dark);
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         flex-shrink: 0;
+        border: 1px solid rgba(88, 179, 90, 0.25);
     }
     .ea-header-title {
         font-size: 1.38rem;
         font-weight: 800;
-        color: #203040;
+        color: #1f2d3d;
         margin: 0;
         line-height: 1.2;
         letter-spacing: -0.02em;
     }
     .ea-header-sub {
         font-size: 0.8rem;
-        color: #667085;
+        color: var(--ea-muted);
         margin: 0.18rem 0 0 0;
     }
 
-    /* KPI cards — centered white card with green top accent & indigo icon badge */
+    /* KPI cards — white card, green top border, green icon badge matching white-green theme */
     .ea-kpi-card {
-        background: #ffffff;
-        border-radius: 14px;
-        border-top: 3px solid #58b35a;
-        box-shadow: 0 4px 16px rgba(24, 58, 30, 0.065);
+        background: var(--ea-surface);
+        border-radius: var(--ea-radius);
+        border: 1px solid var(--ea-border);
+        border-top: 3px solid var(--ea-green);
+        box-shadow: var(--ea-shadow);
         padding: 1.15rem 0.95rem 1.05rem;
         text-align: center;
         display: flex;
@@ -188,30 +309,43 @@ st.html(
         align-items: center;
         gap: 0.48rem;
         height: 100%;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .ea-kpi-card.warn { border-top-color: #f4a059; }
+    .ea-kpi-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--ea-shadow-hover);
+    }
+    .ea-kpi-card.warn { border-top-color: var(--ea-orange); }
     .ea-kpi-card.danger { border-top-color: #dc2626; }
-    .ea-kpi-card.ok { border-top-color: #58b35a; }
+    .ea-kpi-card.ok { border-top-color: var(--ea-green); }
     .ea-kpi-icon {
-        width: 42px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
         border-radius: 10px;
-        background: #5963d9;
+        background: linear-gradient(135deg, #4e9251 0%, #5ea35c 100%);
         color: #ffffff;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 10px rgba(89, 99, 217, 0.25);
+        box-shadow: 0 4px 10px rgba(78, 146, 81, 0.28);
+    }
+    .ea-kpi-card.warn .ea-kpi-icon {
+        background: linear-gradient(135deg, #e68a39 0%, #f4a059 100%);
+        box-shadow: 0 4px 10px rgba(238, 145, 64, 0.28);
+    }
+    .ea-kpi-card.danger .ea-kpi-icon {
+        background: linear-gradient(135deg, #b02a2a 0%, #dc3545 100%);
+        box-shadow: 0 4px 10px rgba(192, 57, 43, 0.28);
     }
     .ea-kpi-val {
-        font-size: 1.85rem;
+        font-size: 1.9rem;
         font-weight: 800;
         color: #192534;
         line-height: 1.1;
         letter-spacing: -0.03em;
     }
     .ea-kpi-label {
-        font-size: 0.8rem;
+        font-size: 0.81rem;
         color: #4f5f6d;
         font-weight: 600;
     }
@@ -219,27 +353,32 @@ st.html(
         display: inline-flex;
         align-items: center;
         gap: 0.25rem;
-        padding: 0.22rem 0.68rem;
+        padding: 0.24rem 0.72rem;
         border-radius: 999px;
         font-size: 0.72rem;
         font-weight: 700;
     }
     .ea-pill-good { background: #daf7de; color: #1f7a30; }
     .ea-pill-warn { background: #fdeaea; color: #c0392b; }
-    .ea-pill-info { background: #e8ecff; color: #3c46b5; }
+    .ea-pill-info { background: #e7f3e8; color: #24662c; }
 
-    /* Orange-accented chart cards */
+    /* White chart & table cards matching HTML .chart-card */
     div[class*="st-key-card_"] {
-        background: #ffffff;
-        border-radius: 14px;
-        border-top: 3px solid #f4a059;
-        box-shadow: 0 4px 16px rgba(24, 58, 30, 0.065);
-        padding: 1rem 1.15rem 0.7rem;
+        background: var(--ea-surface) !important;
+        border-radius: var(--ea-radius) !important;
+        border: 1px solid var(--ea-border) !important;
+        border-top: 3px solid var(--ea-green) !important;
+        box-shadow: var(--ea-shadow) !important;
+        padding: 1rem 1.2rem 0.75rem !important;
+        transition: box-shadow 0.15s ease;
+    }
+    div[class*="st-key-card_"]:hover {
+        box-shadow: var(--ea-shadow-hover) !important;
     }
     .ea-card-title {
         display: flex;
         align-items: center;
-        gap: 0.45rem;
+        gap: 0.5rem;
         font-size: 1.03rem;
         font-weight: 800;
         color: #1f2d3d;
@@ -249,43 +388,151 @@ st.html(
         width: 9px;
         height: 9px;
         border-radius: 3px;
-        background: #f4a059;
+        background: var(--ea-green);
         display: inline-block;
+        flex-shrink: 0;
     }
 
-    /* Footer / transparency strip */
-    .ea-info-strip {
-        background: #ffffff;
-        border-radius: 12px;
-        box-shadow: 0 4px 14px rgba(24, 58, 30, 0.055);
-        border-left: 4px solid #58b35a;
-        padding: 0.75rem 1.1rem;
-        font-size: 0.79rem;
-        color: #475467;
-        margin-top: 0.85rem;
-        line-height: 1.5;
+    /* Trend range segmented control matching HTML .btn-pill-group */
+    .st-key-trend_range [data-baseweb="button-group"],
+    .st-key-trend_range div[role="radiogroup"] {
+        background: #f1f5f2 !important;
+        border-radius: 8px !important;
+        padding: 2px !important;
+        border: 1px solid #dce8dd !important;
+    }
+    .st-key-trend_range [data-testid="stBaseButton-segmented_controlActive"],
+    .st-key-trend_range button[kind="segmented_controlActive"],
+    .st-key-trend_range button[aria-checked="true"],
+    .st-key-trend_range button[aria-pressed="true"] {
+        background: #4e9251 !important;
+        color: #ffffff !important;
+        border-color: #4e9251 !important;
+        font-weight: 700 !important;
     }
 
-    /* Mint-green secondary buttons matching dashboard/index.html */
+    /* Inner Streamlit tabs styled to crisp white-green pill tabs */
+    [data-baseweb="tab-list"] {
+        background: #ffffff !important;
+        border: 1px solid var(--ea-border) !important;
+        border-radius: 12px !important;
+        padding: 0.25rem 0.4rem !important;
+        gap: 0.25rem !important;
+        box-shadow: 0 2px 8px rgba(24, 58, 30, 0.04) !important;
+        margin-bottom: 0.6rem !important;
+    }
+    [data-baseweb="tab"] {
+        border-radius: 8px !important;
+        padding: 0.42rem 0.95rem !important;
+        color: #475467 !important;
+        font-weight: 600 !important;
+        font-size: 0.85rem !important;
+        border: none !important;
+    }
+    [data-baseweb="tab"]:hover {
+        background: #f1f8f2 !important;
+        color: #164b1d !important;
+    }
+    [data-baseweb="tab"][aria-selected="true"] {
+        background: #daf7de !important;
+        color: #164b1d !important;
+        font-weight: 700 !important;
+    }
+    [data-baseweb="tab-highlight"] {
+        background-color: #4e9251 !important;
+        height: 2.5px !important;
+        border-radius: 2px !important;
+    }
+    [data-baseweb="tab-border"] {
+        display: none !important;
+    }
+
+    /* Crisp white-green buttons */
     div[class*="st-key-mint_"] button {
         background-color: #96e799 !important;
         color: #164b1d !important;
-        border: 1px solid #82d985 !important;
+        border: 1px solid #7fd882 !important;
         font-weight: 700 !important;
+        border-radius: 8px !important;
+        box-shadow: 0 2px 6px rgba(88, 179, 90, 0.16) !important;
+        transition: all 0.14s ease !important;
     }
     div[class*="st-key-mint_"] button:hover {
-        background-color: #84df88 !important;
+        background-color: #82de86 !important;
         color: #0e3814 !important;
+        transform: translateY(-1px);
     }
-    /* Indigo primary action buttons */
     div[class*="st-key-indigo_"] button {
-        background-color: #5963d9 !important;
+        background: linear-gradient(90deg, #4e9251 0%, #5ea35c 100%) !important;
         color: #ffffff !important;
-        border: 1px solid #4c55c7 !important;
+        border: 1px solid #448447 !important;
         font-weight: 700 !important;
+        border-radius: 8px !important;
+        box-shadow: 0 2px 8px rgba(78, 146, 81, 0.28) !important;
+        transition: all 0.14s ease !important;
     }
     div[class*="st-key-indigo_"] button:hover {
-        background-color: #4852c4 !important;
+        filter: brightness(0.95);
+        transform: translateY(-1px);
+    }
+
+    /* Alerts, dataframes, expanders */
+    [data-testid="stAlert"] {
+        border-radius: 12px !important;
+        box-shadow: 0 2px 8px rgba(24, 58, 30, 0.04) !important;
+        border-width: 1px !important;
+    }
+    [data-testid="stDataFrame"] {
+        border: 1px solid var(--ea-border) !important;
+        border-radius: 10px !important;
+        overflow: hidden !important;
+    }
+    [data-testid="stExpander"] {
+        background: #ffffff !important;
+        border: 1px solid var(--ea-border) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 2px 10px rgba(24, 58, 30, 0.04) !important;
+    }
+    [data-testid="stExpander"] summary {
+        background: #f6faf6 !important;
+        color: #1f2d3d !important;
+        font-weight: 700 !important;
+        border-radius: 12px !important;
+    }
+
+    /* Footer / transparency strip matching HTML .info-strip */
+    .ea-info-strip {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: var(--ea-shadow);
+        border: 1px solid var(--ea-border);
+        border-left: 4px solid var(--ea-green);
+        padding: 0.8rem 1.15rem;
+        font-size: 0.8rem;
+        color: #475467;
+        margin-top: 0.9rem;
+        line-height: 1.5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    .ea-info-strip code {
+        background: #eef7ef;
+        color: #164b1d;
+        padding: 0.1rem 0.35rem;
+        border-radius: 5px;
+        font-size: 0.76rem;
+    }
+
+    @media (max-width: 900px) {
+        .ea-nav-hint { display: none; }
+        [data-testid="stMainBlockContainer"],
+        .block-container {
+            padding-left: 0.9rem !important;
+            padding-right: 0.9rem !important;
+        }
     }
     </style>
     """
@@ -424,24 +671,34 @@ def main() -> None:
     st.session_state.setdefault("savings_view", "hourly")
     st.session_state.setdefault("pattern_view", "radar")
 
-    # Top Green Brand Bar matching dashboard/index.html
-    st.html(
-        """
-        <div class="ea-topbar">
-            <div class="ea-brand">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-                </svg>
-                <span>Energy Analytics</span>
+    # Fused Green Top Bar + Navigation matching dashboard/index.html
+    with st.container(key="top_shell"):
+        st.html(
+            """
+            <div class="ea-topbar-row">
+                <div class="ea-brand">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                    <span>Energy Analytics</span>
+                </div>
+                <div class="ea-nav-hint">Team OPERATORS · Evening Peak Demand · LightGBM · TreeSHAP · K-Means &amp; DTW</div>
+                <div class="ea-profile">
+                    <span class="ea-avatar">EA</span>
+                    <span>Energy Analyst</span>
+                </div>
             </div>
-            <div class="ea-nav-hint">Team OPERATORS · Evening Peak Demand · LightGBM · TreeSHAP · K-Means &amp; DTW</div>
-            <div class="ea-profile">
-                <span class="ea-avatar">EA</span>
-                <span>Energy Analyst</span>
-            </div>
-        </div>
-        """
-    )
+            """
+        )
+        page = st.segmented_control(
+            "Dashboard section",
+            options=NAV_PAGES,
+            key="main_nav_page",
+            label_visibility="collapsed",
+            width="stretch",
+        )
+    if page is None:
+        page = "Overview"
 
     main_df = get_main_data()
     clustering = get_clustering()
@@ -530,16 +787,7 @@ def main() -> None:
                 width="stretch",
             )
 
-    # Top Horizontal Navigation Pill Bar
-    page = st.segmented_control(
-        "Dashboard section",
-        options=NAV_PAGES,
-        key="main_nav_page",
-        label_visibility="collapsed",
-        width="stretch",
-    )
-    if page is None:
-        page = "Overview"
+    # Page resolved inside top_shell navigation above
 
     # =========================================================================
     # PAGE 1: OVERVIEW (Matches dashboard/index.html 4-KPI + 2x2 Grid Layout)
@@ -888,17 +1136,19 @@ def main() -> None:
                     fig_pt.update_layout(title="Daily Usage Clusters (MDS of DTW Distances)", hovermode="closest")
                 st.plotly_chart(fig_pt, width="stretch", alt="Usage pattern radar chart, DTW load profiles, or MDS scatter map")
 
-        # Bottom Pipeline Status Strip
+        # Bottom Pipeline Status Strip matching HTML .info-strip
         st.html(
             f"""
             <div class="ea-info-strip">
-                <strong>Pipeline Status:</strong>
-                Stage 1 Data (5,000 rows, normalized 0–1) ·
-                Stage 2 Clustering (K-Means Sil <code>{clustering['km_metrics']['silhouette']:.3f}</code>, DTW Sil <code>{clustering['dtw_metrics']['silhouette_dtw']:.3f}</code>) ·
-                Stage 3 LightGBM (Test R² <code>{test_lgb['R2']:.3f}</code>, causal split) ·
-                Stage 4 TreeSHAP (#1 factor: <code>{shap_bundle['global_imp'].iloc[0]['feature']}</code>) ·
-                Stage 5 Alerts (<strong>{len(alerts_df)}</strong> active, {abn_count} Abnormal flags).
-                Evening mean: <strong>{eve_mean:.3f}</strong> ({eve_mean - non_eve_mean:+.3f} vs off-peak).
+                <span>
+                    <strong>Pipeline Status:</strong>
+                    Stage 1 Data (5,000 rows, normalized 0–1) ·
+                    Stage 2 Clustering (K-Means Sil <code>{clustering['km_metrics']['silhouette']:.3f}</code>, DTW Sil <code>{clustering['dtw_metrics']['silhouette_dtw']:.3f}</code>) ·
+                    Stage 3 LightGBM (Test R² <code>{test_lgb['R2']:.3f}</code>, causal split) ·
+                    Stage 4 TreeSHAP (#1 factor: <code>{shap_bundle['global_imp'].iloc[0]['feature']}</code>) ·
+                    Stage 5 Alerts (<strong>{len(alerts_df)}</strong> active, {abn_count} Abnormal flags).
+                </span>
+                <span>Evening mean: <strong>{eve_mean:.3f}</strong> ({eve_mean - non_eve_mean:+.3f} vs off-peak)</span>
             </div>
             """
         )

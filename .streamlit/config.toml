@@ -1,6 +1,6 @@
 [theme]
 base = "light"
-primaryColor = "#5963d9"
+primaryColor = "#4e9251"
 backgroundColor = "#eef7ef"
 secondaryBackgroundColor = "#ffffff"
 textColor = "#1d2939"
@@ -21,19 +21,16 @@ blueTextColor = "#3c46b5"
 redColor = "#c0392b"
 redBackgroundColor = "#fdeaea"
 redTextColor = "#b02a2a"
-violetColor = "#5963d9"
+violetColor = "#4e9251"
 
-chartCategoricalColors = ["#4f8f54", "#4e61d6", "#ee9140", "#7bc686", "#5963d9", "#22a04b", "#f59e0b"]
-dataframeHeaderBackgroundColor = "#f2f8f2"
-dataframeHeaderTextColor = "#1f2d3d"
+chartCategoricalColors = ["#4f8f54", "#58b35a", "#7bc686", "#22a04b", "#ee9140", "#4e61d6", "#164b1d"]
+dataframeHeaderBackgroundColor = "#f6faf6"
 dataframeBorderColor = "#e5ece6"
 
 baseRadius = "10px"
 buttonRadius = "8px"
 showWidgetBorder = true
 showSidebarBorder = true
-paddingTop = "0.8rem"
-paddingBottom = "2rem"
 
 [theme.sidebar]
 backgroundColor = "#ffffff"
@@ -42,5 +39,3 @@ textColor = "#1d2939"
 borderColor = "#dce8dd"
 primaryColor = "#4e9251"
 linkColor = "#4e9251"
-paddingTop = "1rem"
-paddingBottom = "1.5rem"

@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energy Analytics — Advanced Energy Intelligence</title>
+  <style>
+    :root {
+      --bg: #eef7ef;
+      --surface: #ffffff;
+      --nav-start: #4e9251;
+      --nav-end: #5ea35c;
+      --accent-green: #58b35a;
+      --accent-green-soft: #96e799;
+      --accent-green-dark: #164b1d;
+      --accent-indigo: #5963d9;
+      --accent-indigo-dark: #464ec2;
+      --accent-orange: #f4a059;
+      --accent-orange-line: #ea8e3b;
+      --text-main: #1d2939;
+      --text-muted: #667085;
+      --border: #e5ece6;
+      --grid-line: #e9efea;
+      --shadow: 0 4px 16px rgba(24, 58, 30, 0.065);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      background: linear-gradient(90deg, var(--nav-start) 0%, var(--nav-end) 100%);
+      color: #ffffff;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      box-shadow: 0 2px 10px rgba(34, 80, 38, 0.16);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .nav-btn.active {
+      color: #ffffff;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .nav-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 2px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--nav-start);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+    }
+
+    /* Header Card */
+    .header-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(88, 179, 90, 0.12);
+    }
+
+    .header-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      color: var(--accent-indigo);
+      flex-shrink: 0;
+    }
+
+    .header-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #203040;
+      margin: 0;
+      letter-spacing: -0.3px;
+    }
+
+    .header-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn:hover { filter: brightness(0.97); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-indigo {
+      background: var(--accent-indigo);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(89, 99, 217, 0.28);
+    }
+
+    .btn-mint {
+      background: var(--accent-green-soft);
+      color: var(--accent-green-dark);
+      box-shadow: 0 2px 6px rgba(88, 179, 90, 0.16);
+    }
+
+    .btn-pill-group {
+      display: inline-flex;
+      align-items: center;
+      background: #f1f5f2;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: #475467;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn:hover { color: #1d2939; }
+
+    .seg-btn.active {
+      background: var(--accent-indigo);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(89, 99, 217, 0.28);
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 18px 20px;
+      text-align: center;
+      border-top: 3px solid var(--accent-green);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(24, 58, 30, 0.1);
+    }
+
+    .kpi-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--accent-indigo);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(89, 99, 217, 0.25);
+    }
+
+    .kpi-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: #192534;
+      line-height: 1.1;
+      letter-spacing: -0.6px;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: #4f5f6d;
+      font-weight: 600;
+    }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .delta-good { background: #daf7de; color: #1f7a30; }
+    .delta-warn { background: #fdeaea; color: #c0392b; }
+    .delta-info { background: #e8ecff; color: #3c46b5; }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px 16px;
+      border-top: 3px solid var(--accent-orange);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .chart-card.span-2 {
+      grid-column: span 2;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chart-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chart-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1f2d3d;
+      margin: 0;
+    }
+
+    .chart-sub {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #344054;
+      margin: 2px 0 6px;
+    }
+
+    .chart-legend {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: #475467;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 18px;
+      height: 8px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .legend-swatch.dashed {
+      background: transparent !important;
+      height: 0;
+      border-top: 2px dashed;
+    }
+
+    .chart-body {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 260px;
+    }
+
+    .chart-body svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Info Strip */
+    .info-strip {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 12px 18px;
+      font-size: 12.5px;
+      color: #475467;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      border-left: 4px solid var(--accent-green);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f6faf6;
+      color: #344054;
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    tr:hover td { background: #f9fcf9; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-g1 { background: #e6f0ff; color: #2b5cb8; }
+    .badge-g2 { background: #fff0e2; color: #c46210; }
+    .badge-g3 { background: #e4f8e7; color: #1d7430; }
+    .badge-na { background: #f2f4f7; color: #667085; }
+    .badge-anom { background: #fdeaea; color: #c0392b; }
+
+    /* Search & Filter bar */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .filter-input, .filter-select {
+      padding: 7px 11px;
+      border: 1px solid #d0d7d2;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(25, 37, 52, 0.94);
+      color: #ffffff;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.1s ease;
+      max-width: 240px;
+    }
+
+    .tooltip.visible { opacity: 1; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 32, 24, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      border-top: 4px solid var(--accent-indigo);
+    }
+
+    .modal h3 { margin: 0 0 8px; font-size: 19px; color: #1d2939; }
+    .modal p { margin: 0 0 14px; font-size: 13px; color: #475467; line-height: 1.5; }
+
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-item {
+      background: #f5fbf5;
+      border: 1px solid #d9ebd9;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .code-box {
+      background: #1a2430;
+      color: #a8f0b0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: #1d2939;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .hidden { display: none !important; }
+
+    .stat-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .stat-mini {
+      background: #f6faf6;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-mini .val { font-size: 20px; font-weight: 800; color: #1d2939; }
+    .stat-mini .lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .charts-grid { grid-template-columns: 1fr; }
+      .chart-card.span-2 { grid-column: span 1; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar { padding: 0 14px; }
+      .profile span { display: none; }
+      .container { padding: 14px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .header-card { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Green Navigation Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </svg>
+      <span>Energy Analytics</span>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <button class="nav-btn" data-tab="home">Home</button>
+      <button class="nav-btn" data-tab="dashboard">Dashboard</button>
+      <button class="nav-btn" data-tab="profiles">Load Profiles</button>
+      <button class="nav-btn active" data-tab="analytics">Analytics</button>
+      <button class="nav-btn" data-tab="clusters">Clusters</button>
+      <button class="nav-btn" data-tab="forecasting">Forecasting</button>
+      <button class="nav-btn" data-tab="reports">Reports</button>
+    </nav>
+    <div class="profile">
+      <div class="avatar">EA</div>
+      <span>Energy Analyst</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Header Card -->
+    <section class="header-card">
+      <div class="header-title-wrap">
+        <div class="header-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9.5 2A3.5 3.5 0 0 0 6 5.5c0 .31.04.61.12.9A3.5 3.5 0 0 0 4 9.6c0 .89.33 1.7.87 2.32A3.5 3.5 0 0 0 4 14.2a3.5 3.5 0 0 0 2.55 3.37A3.5 3.5 0 0 0 10 21h1V2H9.5zm5 0H13v19h1a3.5 3.5 0 0 0 3.45-3.43A3.5 3.5 0 0 0 20 14.2c0-.83-.29-1.6-.77-2.2.54-.62.87-1.43.87-2.32a3.5 3.5 0 0 0-2.22-3.28c.08-.29.12-.59.12-.9A3.5 3.5 0 0 0 14.5 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="header-title" id="pageTitle">Advanced Energy Intelligence</h1>
+          <p class="header-subtitle" id="pageSubtitle">Smart Meter Analytics · 5,000 half-hourly readings · 104 complete days (Jan 1 – Apr 13, 2024)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-indigo" id="runAnalysisBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+          Run Full Analysis
+        </button>
+        <button class="btn btn-mint" id="generateReportBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          Generate Report
+        </button>
+      </div>
+    </section>
+
+    <!-- KPI Cards Row (visible on primary views) -->
+    <section class="kpi-grid" id="kpiRow"></section>
+
+    <!-- Active View Container -->
+    <section id="viewContent"></section>
+
+    <!-- Footer Data Integrity Note -->
+    <footer class="info-strip" id="footerNote"></footer>
+  </main>
+
+  <!-- Tooltip -->
+  <div class="tooltip" id="tooltip"></div>
+
+  <!-- Analysis Summary Modal -->
+  <div class="modal-backdrop" id="analysisModal">
+    <div class="modal">
+      <h3>Full Analytics Pipeline Summary</h3>
+      <p>Live summary computed directly from <strong>data/cleaned_smart_meter_data.csv</strong> using K-Means, DTW + K-Medoids, Anomaly Flagging, and Ridge Forecasting.</p>
+      <ul class="step-list" id="analysisSteps"></ul>
+      <div class="code-box">python dashboard/build_dashboard.py</div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn btn-mint" id="modalDownloadBtn">Download Report</button>
+        <button class="btn btn-indigo" id="closeModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DATA = __DASHBOARD_DATA__;
+
+    const state = {
+      tab: "analytics",
+      trendRange: "month",
+      forecastMode: "future", // future | holdout
+      savingsView: "dtw",     // dtw | kmeans | hourly
+      patternView: "radar",   // radar | dtw_curves | mds
+      anomSearch: "",
+      anomGroup: "ALL",
+    };
+
+    const COLORS = {
+      green: "#4f8f54",
+      greenLight: "#7bc686",
+      greenFill: "rgba(92, 179, 98, 0.14)",
+      indigo: "#4e61d6",
+      indigoFill: "rgba(78, 97, 214, 0.16)",
+      orange: "#ee9140",
+      orangeFill: "rgba(244, 160, 89, 0.20)",
+      g1: "#3b82f6",
+      g2: "#f59e0b",
+      g3: "#22a04b",
+    };
+
+    const tooltip = document.getElementById("tooltip");
+
+    function showTooltip(evt, html) {
+      tooltip.innerHTML = html;
+      tooltip.classList.add("visible");
+      const pad = 14;
+      const rect = tooltip.getBoundingClientRect();
+      let left = evt.clientX + pad;
+      let top = evt.clientY - rect.height - 10;
+      if (left + rect.width > window.innerWidth - 10) left = evt.clientX - rect.width - pad;
+      if (top < 10) top = evt.clientY + pad;
+      tooltip.style.left = left + "px";
+      tooltip.style.top = top + "px";
+    }
+
+    function hideTooltip() {
+      tooltip.classList.remove("visible");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function fmtDateShort(iso) {
+      const d = new Date(iso + "T00:00:00");
+      return `${d.getMonth() + 1}/${d.getDate()}`;
+    }
+
+    function fmtNum(n, digits = 1) {
+      return Number(n).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    }
+
+    // ---------- KPI Cards ----------
+    function renderKPIs() {
+      const k = DATA.kpis;
+      const m = DATA.meta;
+      const momGood = k.mom_delta <= 0;
+      const items = [
+        {
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>`,
+          value: fmtNum(k.total_consumption, 1),
+          label: "Total Consumption (units)",
+          pillClass: momGood ? "delta-good" : "delta-warn",
+          pillText: `${momGood ? "↓" : "↑"} ${Math.abs(k.mom_delta)}% vs prev 30d`,
+        },
+        {
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-1.26A6.5 6.5 0 0 0 12 6H9a5 5 0 0 0-4.9 4H3a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h1.18a5.01 5.01 0 0 0 2.32 3.31V19a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-.5h4v.5a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-1.69a5.01 5.01 0 0 0 2.26-3.31H20a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1zm-9.5 3a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>`,
+          value: fmtNum(k.savings_potential, 1),
+          label: "Savings Target (15% units)",
+          pillClass: "delta-good",
+          pillText: `↑ 15.0% peak-shave goal`,
+        },
+        {
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.5" fill="currentColor"/><path d="M5.6 18a9 9 0 1 1 12.8 0"/></svg>`,
+          value: `${fmtNum(k.efficiency_rate, 1)}%`,
+          label: "Normal Operation Rate",
+          pillClass: "delta-good",
+          pillText: `✓ ${k.normal_count.toLocaleString()} / ${m.total_records.toLocaleString()} normal`,
+        },
+        {
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 14 20 7"/><polyline points="15 7 20 7 20 12"/></svg>`,
+          value: `${fmtNum(k.forecast_accuracy, 1)}%`,
+          label: "Forecast Accuracy",
+          pillClass: "delta-good",
+          pillText: `↑ ${DATA.forecast.holdout_days}d holdout · MAPE ${DATA.forecast.mape}%`,
+        },
+      ];
+      document.getElementById("kpiRow").innerHTML = items.map(item => `
+        <div class="kpi-card">
+          <div class="kpi-icon">${item.icon}</div>
+          <div class="kpi-value">${item.value}</div>
+          <div class="kpi-label">${item.label}</div>
+          <span class="delta-pill ${item.pillClass}">${item.pillText}</span>
+        </div>
+      `).join("");
+    }
+
+    // ---------- SVG Chart Builders ----------
+    function createSVG(w, h) {
+      return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">`;
+    }
+
+    function linePath(points) {
+      return points.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+    }
+
+    function renderTrendSVG(container, rangeKey) {
+      const series = DATA.trends[rangeKey];
+      const W = 620, H = 265;
+      const pad = { l: 50, r: 18, t: 14, b: 44 };
+      const cw = W - pad.l - pad.r;
+      const ch = H - pad.t - pad.b;
+
+      const allVals = [...series.actual, ...series.target];
+      const rawMin = Math.min(...allVals);
+      const rawMax = Math.max(...allVals);
+      const yMin = Math.floor((rawMin - 0.8) * 2) / 2;
+      const yMax = Math.ceil((rawMax + 0.8) * 2) / 2;
+
+      const n = series.dates.length;
+      const sx = i => pad.l + (n === 1 ? cw / 2 : (i / (n - 1)) * cw);
+      const sy = v => pad.t + ch - ((v - yMin) / (yMax - yMin || 1)) * ch;
+
+      const actualPts = series.actual.map((v, i) => [sx(i), sy(v)]);
+      const targetPts = series.target.map((v, i) => [sx(i), sy(v)]);
+      const areaPts = `${linePath(actualPts)} L${sx(n - 1).toFixed(1)},${(pad.t + ch).toFixed(1)} L${sx(0).toFixed(1)},${(pad.t + ch).toFixed(1)} Z`;
+
+      // Grid lines
+      const ticks = 5;
+      let grid = "";
+      for (let t = 0; t <= ticks; t++) {
+        const val = yMin + (t / ticks) * (yMax - yMin);
+        const y = sy(val);
+        grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="${t === 0 ? '#cdd7cf' : '#e8eee9'}" stroke-width="1"/>`;
+        grid += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#667085">${val.toFixed(1)}</text>`;
+      }
+
+      const stepX = Math.max(1, Math.ceil(n / 14));
+      let xLabels = "";
+      for (let i = 0; i < n; i += stepX) {
+        const x = sx(i);
+        grid += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${pad.t + ch}" stroke="#f1f5f1" stroke-width="1"/>`;
+        xLabels += `<text x="${x}" y="${pad.t + ch + 14}" text-anchor="end" transform="rotate(-32 ${x} ${pad.t + ch + 14})" font-size="9.5" fill="#667085">${fmtDateShort(series.dates[i])}</text>`;
+      }
+
+      const dotR = n > 50 ? 2 : 3.2;
+      const actualDots = actualPts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${dotR}" fill="${COLORS.green}" stroke="#fff" stroke-width="1"/>`).join("");
+      const targetDots = targetPts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${dotR}" fill="${COLORS.greenLight}" stroke="#fff" stroke-width="1"/>`).join("");
+
+      // Hover hit columns
+      const hitW = cw / Math.max(n, 1);
+      const hits = series.dates.map((d, i) => `
+        <rect x="${sx(i) - hitW / 2}" y="${pad.t}" width="${Math.max(hitW, 4)}" height="${ch}" fill="transparent"
+              data-idx="${i}" class="trend-hit"/>
+      `).join("");
+
+      container.innerHTML = `${createSVG(W, H)}
+        ${grid}
+        <path d="${areaPts}" fill="${COLORS.greenFill}"/>
+        <path d="${linePath(actualPts)}" fill="none" stroke="${COLORS.green}" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="${linePath(targetPts)}" fill="none" stroke="${COLORS.greenLight}" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+        ${actualDots}
+        ${targetDots}
+        ${xLabels}
+        <text x="${W / 2 + 16}" y="${H - 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475467">Date</text>
+        <text x="13" y="${pad.t + ch / 2}" text-anchor="middle" transform="rotate(-90 13 ${pad.t + ch / 2})" font-size="10.5" font-weight="600" fill="#475467">Daily Total (units)</text>
+        <line id="trendCursor" x1="0" y1="${pad.t}" x2="0" y2="${pad.t + ch}" stroke="#4f8f54" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>
+        ${hits}
+      </svg>`;
+
+      const cursor = container.querySelector("#trendCursor");
+      container.querySelectorAll(".trend-hit").forEach(el => {
+        el.addEventListener("mousemove", evt => {
+          const i = Number(el.dataset.idx);
+          const x = sx(i);
+          cursor.setAttribute("x1", x);
+          cursor.setAttribute("x2", x);
+          cursor.setAttribute("opacity", "0.7");
+          showTooltip(evt, `
+            <strong>${series.dates[i]}</strong><br/>
+            Actual: <b>${series.actual[i].toFixed(2)}</b> units<br/>
+            Target: <b>${series.target[i].toFixed(2)}</b> units<br/>
+            Anomalies: <b>${series.anomalies[i]}</b>
+          `);
+        });
+        el.addEventListener("mouseleave", () => {
+          cursor.setAttribute("opacity", "0");
+          hideTooltip();
+        });
+      });
+    }
+
+    function renderForecastSVG(container, mode) {
+      const f = DATA.forecast;
+      const W = 620, H = 265;
+      const pad = { l: 50, r: 18, t: 14, b: 44 };
+      const cw = W - pad.l - pad.r;
+      const ch = H - pad.t - pad.b;
+
+      if (mode === "holdout") {
+        const h = f.holdout;
+        const n = h.dates.length;
+        const allVals = [...h.actual, ...h.predicted];
+        const yMin = Math.floor((Math.min(...allVals) - 0.6) * 2) / 2;
+        const yMax = Math.ceil((Math.max(...allVals) + 0.6) * 2) / 2;
+        const sx = i => pad.l + (i / (n - 1)) * cw;
+        const sy = v => pad.t + ch - ((v - yMin) / (yMax - yMin || 1)) * ch;
+
+        let grid = "";
+        for (let t = 0; t <= 5; t++) {
+          const val = yMin + (t / 5) * (yMax - yMin);
+          const y = sy(val);
+          grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="${t === 0 ? '#cdd7cf' : '#e8eee9'}"/>`;
+          grid += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#667085">${val.toFixed(1)}</text>`;
+        }
+        let xLabels = "";
+        for (let i = 0; i < n; i += 2) {
+          xLabels += `<text x="${sx(i)}" y="${pad.t + ch + 14}" text-anchor="end" transform="rotate(-32 ${sx(i)} ${pad.t + ch + 14})" font-size="9.5" fill="#667085">${fmtDateShort(h.dates[i])}</text>`;
+        }
+        const aPts = h.actual.map((v, i) => [sx(i), sy(v)]);
+        const pPts = h.predicted.map((v, i) => [sx(i), sy(v)]);
+        const hitW = cw / n;
+        const hits = h.dates.map((d, i) => `<rect x="${sx(i) - hitW / 2}" y="${pad.t}" width="${hitW}" height="${ch}" fill="transparent" data-idx="${i}" class="fc-hit"/>`).join("");
+
+        container.innerHTML = `${createSVG(W, H)}
+          ${grid}
+          <path d="${linePath(aPts)}" fill="none" stroke="${COLORS.indigo}" stroke-width="2.4"/>
+          <path d="${linePath(pPts)}" fill="none" stroke="${COLORS.orange}" stroke-width="2.3" stroke-dasharray="5 4"/>
+          ${aPts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="${COLORS.indigo}" stroke="#fff" stroke-width="1"/>`).join("")}
+          ${pPts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="${COLORS.orange}" stroke="#fff" stroke-width="1"/>`).join("")}
+          ${xLabels}
+          <text x="${W / 2 + 16}" y="${H - 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475467">Holdout Validation Date</text>
+          <text x="13" y="${pad.t + ch / 2}" text-anchor="middle" transform="rotate(-90 13 ${pad.t + ch / 2})" font-size="10.5" font-weight="600" fill="#475467">Daily Total (units)</text>
+          ${hits}
+        </svg>`;
+
+        container.querySelectorAll(".fc-hit").forEach(el => {
+          el.addEventListener("mousemove", evt => {
+            const i = Number(el.dataset.idx);
+            const err = h.predicted[i] - h.actual[i];
+            showTooltip(evt, `
+              <strong>${h.dates[i]}</strong><br/>
+              Actual: <b>${h.actual[i].toFixed(2)}</b> units<br/>
+              Predicted: <b>${h.predicted[i].toFixed(2)}</b> units<br/>
+              Error: <b>${err >= 0 ? "+" : ""}${err.toFixed(2)}</b>
+            `);
+          });
+          el.addEventListener("mouseleave", hideTooltip);
+        });
+        return;
+      }
+
+      const histDates = f.historical_window.dates;
+      const histVals = f.historical_window.values;
+      const futDates = f.future.dates;
+      const futVals = f.future.values;
+      const ciLow = f.future.ci_low;
+      const ciHigh = f.future.ci_high;
+
+      const allDates = [...histDates, ...futDates];
+      const allVals = [...histVals, ...ciLow, ...ciHigh];
+      const yMin = Math.floor((Math.min(...allVals) - 0.8) * 2) / 2;
+      const yMax = Math.ceil((Math.max(...allVals) + 0.8) * 2) / 2;
+
+      const totalN = allDates.length;
+      const sx = i => pad.l + (i / (totalN - 1)) * cw;
+      const sy = v => pad.t + ch - ((v - yMin) / (yMax - yMin || 1)) * ch;
+
+      let grid = "";
+      for (let t = 0; t <= 5; t++) {
+        const val = yMin + (t / 5) * (yMax - yMin);
+        const y = sy(val);
+        grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="${t === 0 ? '#cdd7cf' : '#e8eee9'}"/>`;
+        grid += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#667085">${val.toFixed(1)}</text>`;
+      }
+
+      let xLabels = "";
+      const stepX = Math.ceil(totalN / 15);
+      for (let i = 0; i < totalN; i += stepX) {
+        const x = sx(i);
+        grid += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${pad.t + ch}" stroke="#f1f5f1"/>`;
+        xLabels += `<text x="${x}" y="${pad.t + ch + 14}" text-anchor="end" transform="rotate(-32 ${x} ${pad.t + ch + 14})" font-size="9.5" fill="#667085">${fmtDateShort(allDates[i])}</text>`;
+      }
+
+      const splitIdx = histDates.length - 1;
+      const hPts = histVals.map((v, i) => [sx(i), sy(v)]);
+      const hArea = `${linePath(hPts)} L${sx(splitIdx)},${pad.t + ch} L${sx(0)},${pad.t + ch} Z`;
+
+      // Bridge last historical point into forecast
+      const fPts = [[sx(splitIdx), sy(histVals[splitIdx])], ...futVals.map((v, i) => [sx(histDates.length + i), sy(v)])];
+      const upperPts = futVals.map((_, i) => [sx(histDates.length + i), sy(ciHigh[i])]);
+      const lowerPts = futVals.map((_, i) => [sx(histDates.length + i), sy(ciLow[i])]).reverse();
+      const ciPath = `${linePath([[sx(splitIdx), sy(histVals[splitIdx])], ...upperPts])} ${lowerPts.map(p => `L${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")} Z`;
+
+      const hitW = cw / totalN;
+      const hits = allDates.map((d, i) => `<rect x="${sx(i) - hitW / 2}" y="${pad.t}" width="${Math.max(hitW, 4)}" height="${ch}" fill="transparent" data-idx="${i}" class="fc-hit"/>`).join("");
+
+      container.innerHTML = `${createSVG(W, H)}
+        ${grid}
+        <path d="${hArea}" fill="${COLORS.indigoFill}"/>
+        <path d="${ciPath}" fill="${COLORS.orangeFill}"/>
+        <line x1="${sx(splitIdx)}" y1="${pad.t}" x2="${sx(splitIdx)}" y2="${pad.t + ch}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>
+        <path d="${linePath(hPts)}" fill="none" stroke="${COLORS.indigo}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="${linePath(fPts)}" fill="none" stroke="${COLORS.orange}" stroke-width="2.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+        ${hPts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.2" fill="${COLORS.indigo}"/>`).join("")}
+        ${fPts.slice(1).map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.3" fill="${COLORS.orange}"/>`).join("")}
+        ${xLabels}
+        <text x="${W / 2 + 16}" y="${H - 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475467">Date</text>
+        <text x="13" y="${pad.t + ch / 2}" text-anchor="middle" transform="rotate(-90 13 ${pad.t + ch / 2})" font-size="10.5" font-weight="600" fill="#475467">Daily Total (units)</text>
+        ${hits}
+      </svg>`;
+
+      container.querySelectorAll(".fc-hit").forEach(el => {
+        el.addEventListener("mousemove", evt => {
+          const i = Number(el.dataset.idx);
+          if (i < histDates.length) {
+            showTooltip(evt, `<strong>${histDates[i]}</strong><br/>Historical: <b>${histVals[i].toFixed(2)}</b> units`);
+          } else {
+            const j = i - histDates.length;
+            showTooltip(evt, `
+              <strong>${futDates[j]} (Forecast)</strong><br/>
+              Predicted: <b>${futVals[j].toFixed(2)}</b> units<br/>
+              95% CI: <b>${ciLow[j].toFixed(2)} – ${ciHigh[j].toFixed(2)}</b>
+            `);
+          }
+        });
+        el.addEventListener("mouseleave", hideTooltip);
+      });
+    }
+
+    function renderBarSVG(container, labels, values, colors, yLabel, formatExtra) {
+      const W = 620, H = 250;
+      const pad = { l: 54, r: 20, t: 16, b: 42 };
+      const cw = W - pad.l - pad.r;
+      const ch = H - pad.t - pad.b;
+
+      const yMax = Math.max(...values) * 1.18 || 1;
+      let grid = "";
+      for (let t = 0; t <= 4; t++) {
+        const val = (t / 4) * yMax;
+        const y = pad.t + ch - (t / 4) * ch;
+        grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="${t === 0 ? '#cdd7cf' : '#e8eee9'}"/>`;
+        grid += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#667085">${val >= 10 ? val.toFixed(0) : val.toFixed(2)}</text>`;
+      }
+
+      const slotW = cw / labels.length;
+      const barW = Math.min(82, slotW * 0.56);
+
+      const bars = labels.map((lbl, i) => {
+        const val = values[i];
+        const bh = (val / yMax) * ch;
+        const x = pad.l + i * slotW + (slotW - barW) / 2;
+        const y = pad.t + ch - bh;
+        const color = Array.isArray(colors) ? colors[i % colors.length] : colors;
+        return `
+          <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="6" fill="${color}" class="bar-hit" data-idx="${i}" style="cursor:pointer;"/>
+          <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#344054">${val >= 10 ? val.toFixed(1) : val.toFixed(3)}</text>
+          <text x="${x + barW / 2}" y="${pad.t + ch + 18}" text-anchor="middle" font-size="11" font-weight="600" fill="#475467">${lbl}</text>
+        `;
+      }).join("");
+
+      container.innerHTML = `${createSVG(W, H)}
+        ${grid}
+        ${bars}
+        <text x="14" y="${pad.t + ch / 2}" text-anchor="middle" transform="rotate(-90 14 ${pad.t + ch / 2})" font-size="10.5" font-weight="600" fill="#475467">${yLabel}</text>
+      </svg>`;
+
+      container.querySelectorAll(".bar-hit").forEach(el => {
+        el.addEventListener("mousemove", evt => {
+          const i = Number(el.dataset.idx);
+          const extra = formatExtra ? formatExtra(i) : "";
+          showTooltip(evt, `<strong>${labels[i]}</strong><br/>Value: <b>${values[i]}</b>${extra}`);
+        });
+        el.addEventListener("mouseleave", hideTooltip);
+      });
+    }
+
+    function renderLoadCurveSVG(container, showGroups = false) {
+      const lp = DATA.load_profile;
+      const W = 620, H = 250;
+      const pad = { l: 50, r: 16, t: 16, b: 40 };
+      const cw = W - pad.l - pad.r;
+      const ch = H - pad.t - pad.b;
+
+      const allVals = showGroups
+        ? [...lp.groups["Group 1"], ...lp.groups["Group 2"], ...lp.groups["Group 3"]]
+        : lp.overall;
+      const yMin = Math.floor((Math.min(...allVals) - 0.015) * 20) / 20;
+      const yMax = Math.ceil((Math.max(...allVals) + 0.015) * 20) / 20;
+
+      const sx = i => pad.l + (i / 47) * cw;
+      const sy = v => pad.t + ch - ((v - yMin) / (yMax - yMin || 1)) * ch;
+
+      let grid = "";
+      for (let t = 0; t <= 4; t++) {
+        const val = yMin + (t / 4) * (yMax - yMin);
+        const y = sy(val);
+        grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="${t === 0 ? '#cdd7cf' : '#e8eee9'}"/>`;
+        grid += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#667085">${val.toFixed(2)}</text>`;
+      }
+
+      // Highlight evening peak 18:00 - 22:00 (slots 36..44)
+      const px1 = sx(36), px2 = sx(44);
+      const peakBand = `<rect x="${px1}" y="${pad.t}" width="${px2 - px1}" height="${ch}" fill="rgba(244, 160, 89, 0.16)"/>
+        <text x="${(px1 + px2) / 2}" y="${pad.t + 12}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45c14">Evening Peak</text>`;
+
+      let xLabels = "";
+      for (let i = 0; i < 48; i += 4) {
+        xLabels += `<text x="${sx(i)}" y="${pad.t + ch + 15}" text-anchor="middle" font-size="9.5" fill="#667085">${lp.slots[i].slice(0, 2)}:00</text>`;
+      }
+
+      let curves = "";
+      if (showGroups) {
+        const defs = [
+          ["Group 1", COLORS.g1],
+          ["Group 2", COLORS.g2],
+          ["Group 3", COLORS.g3],
+        ];
+        curves = defs.map(([name, col]) => {
+          const pts = lp.groups[name].map((v, i) => [sx(i), sy(v)]);
+          return `<path d="${linePath(pts)}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`;
+        }).join("");
+      } else {
+        const pts = lp.overall.map((v, i) => [sx(i), sy(v)]);
+        curves = `
+          <path d="${linePath(pts)} L${sx(47)},${pad.t + ch} L${sx(0)},${pad.t + ch} Z" fill="${COLORS.greenFill}"/>
+          <path d="${linePath(pts)}" fill="none" stroke="${COLORS.green}" stroke-width="2.2" stroke-linejoin="round"/>
+          ${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.2" fill="${COLORS.green}"/>`).join("")}
+        `;
+      }
+
+      const hitW = cw / 48;
+      const hits = lp.slots.map((s, i) => `<rect x="${sx(i) - hitW / 2}" y="${pad.t}" width="${hitW}" height="${ch}" fill="transparent" data-idx="${i}" class="lp-hit"/>`).join("");
+
+      container.innerHTML = `${createSVG(W, H)}
+        ${peakBand}
+        ${grid}
+        ${curves}
+        ${xLabels}
+        <text x="${W / 2 + 15}" y="${H - 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475467">Hour of Day (30-min intervals)</text>
+        <text x="13" y="${pad.t + ch / 2}" text-anchor="middle" transform="rotate(-90 13 ${pad.t + ch / 2})" font-size="10.5" font-weight="600" fill="#475467">Mean Load (units)</text>
+        ${hits}
+      </svg>`;
+
+      container.querySelectorAll(".lp-hit").forEach(el => {
+        el.addEventListener("mousemove", evt => {
+          const i = Number(el.dataset.idx);
+          if (showGroups) {
+            showTooltip(evt, `
+              <strong>${lp.slots[i]}</strong><br/>
+              Group 1: <b>${lp.groups["Group 1"][i].toFixed(3)}</b><br/>
+              Group 2: <b>${lp.groups["Group 2"][i].toFixed(3)}</b><br/>
+              Group 3: <b>${lp.groups["Group 3"][i].toFixed(3)}</b>
+            `);
+          } else {
+            showTooltip(evt, `<strong>${lp.slots[i]}</strong><br/>Avg Load: <b>${lp.overall[i].toFixed(4)}</b> units`);
+          }
+        });
+        el.addEventListener("mouseleave", hideTooltip);
+      });
+    }
+
+    function renderRadarSVG(container) {
+      const r = DATA.radar;
+      const W = 540, H = 265;
+      const cx = W / 2, cy = H / 2 + 4;
+      const R = 92;
+      const n = r.labels.length;
+      const maxVal = Math.max(...r.current, ...r.optimal) * 1.1;
+      const minVal = 0.25;
+
+      const angle = i => -Math.PI / 2 + (i * 2 * Math.PI) / n;
+      const radius = v => ((Math.max(v, minVal) - minVal) / (maxVal - minVal)) * R;
+
+      let rings = "";
+      [0.25, 0.5, 0.75, 1.0].forEach(frac => {
+        const pts = Array.from({ length: n }, (_, i) => [cx + Math.cos(angle(i)) * R * frac, cy + Math.sin(angle(i)) * R * frac]);
+        rings += `<polygon points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="#e4ebe5" stroke-width="1"/>`;
+      });
+
+      let axes = "";
+      r.labels.forEach((lbl, i) => {
+        const a = angle(i);
+        const x = cx + Math.cos(a) * R;
+        const y = cy + Math.sin(a) * R;
+        const lx = cx + Math.cos(a) * (R + 22);
+        const ly = cy + Math.sin(a) * (R + 18);
+        const anchor = Math.abs(Math.cos(a)) < 0.2 ? "middle" : (Math.cos(a) > 0 ? "start" : "end");
+        axes += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#dfe7e0" stroke-width="1"/>`;
+        axes += `<text x="${lx}" y="${ly + 3}" text-anchor="${anchor}" font-size="10" font-weight="600" fill="#475467">${lbl}</text>`;
+      });
+
+      const curPts = r.current.map((v, i) => [cx + Math.cos(angle(i)) * radius(v), cy + Math.sin(angle(i)) * radius(v)]);
+      const optPts = r.optimal.map((v, i) => [cx + Math.cos(angle(i)) * radius(v), cy + Math.sin(angle(i)) * radius(v)]);
+
+      container.innerHTML = `${createSVG(W, H)}
+        ${rings}
+        ${axes}
+        <polygon points="${curPts.map(p => p.join(",")).join(" ")}" fill="rgba(78, 97, 214, 0.20)" stroke="${COLORS.indigo}" stroke-width="2.2"/>
+        <polygon points="${optPts.map(p => p.join(",")).join(" ")}" fill="rgba(79, 143, 84, 0.20)" stroke="${COLORS.green}" stroke-width="2.2"/>
+        ${curPts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${COLORS.indigo}" stroke="#fff" stroke-width="1" class="rad-hit" data-i="${i}" style="cursor:pointer;"/>`).join("")}
+        ${optPts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="${COLORS.green}" stroke="#fff" stroke-width="1" class="rad-hit" data-i="${i}" style="cursor:pointer;"/>`).join("")}
+      </svg>`;
+
+      container.querySelectorAll(".rad-hit").forEach(el => {
+        el.addEventListener("mousemove", evt => {
+          const i = Number(el.dataset.i);
+          showTooltip(evt, `
+            <strong>${r.labels[i]}</strong><br/>
+            Current: <b>${r.current[i].toFixed(4)}</b><br/>
+            Optimal: <b>${r.optimal[i].toFixed(4)}</b>
+          `);
+        });
+        el.addEventListener("mouseleave", hideTooltip);
+      });
+    }
+
+    function renderMDSScatterSVG(container) {
+      const pts = DATA.dtw_scatter;
+      const W = 620, H = 250;
+      const pad = { l: 46, r: 20, t: 14, b: 36 };
+      const cw = W - pad.l - pad.r;
+      const ch = H - pad.t - pad.b;
+
+      const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+      const xMin = Math.min(...xs) - 0.6, xMax = Math.max(...xs) + 0.6;
+      const yMin = Math.min(...ys) - 0.6, yMax = Math.max(...ys) + 0.6;
+
+      const sx = v => pad.l + ((v - xMin) / (xMax - xMin || 1)) * cw;
+      const sy = v => pad.t + ch - ((v - yMin) / (yMax - yMin || 1)) * ch;
+
+      let grid = "";
+      for (let t = 0; t <= 4; t++) {
+        const y = pad.t + (t / 4) * ch;
+        const val = yMax - (t / 4) * (yMax - yMin);
+        grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#e8eee9"/>`;
+        grid += `<text x="${pad.l - 6}" y="${y + 4}" text-anchor="end" font-size="9.5" fill="#667085">${val.toFixed(1)}</text>`;
+      }
+      for (let t = 0; t <= 4; t++) {
+        const x = pad.l + (t / 4) * cw;
+        const val = xMin + (t / 4) * (xMax - xMin);
+        grid += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${pad.t + ch}" stroke="#f1f5f1"/>`;
+        grid += `<text x="${x}" y="${pad.t + ch + 14}" text-anchor="middle" font-size="9.5" fill="#667085">${val.toFixed(1)}</text>`;
+      }
+
+      const colMap = { "Group 1": COLORS.g1, "Group 2": COLORS.g2, "Group 3": COLORS.g3 };
+      const dots = pts.map((p, i) => `
+        <circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="4.5" fill="${colMap[p.group]}" fill-opacity="0.82"
+                stroke="#fff" stroke-width="0.9" class="mds-hit" data-i="${i}" style="cursor:pointer;"/>
+      `).join("");
+
+      container.innerHTML = `${createSVG(W, H)}
+        ${grid}
+        ${dots}
+        <text x="${W / 2 + 12}" y="${H - 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475467">MDS Dimension 1</text>
+        <text x="12" y="${pad.t + ch / 2}" text-anchor="middle" transform="rotate(-90 12 ${pad.t + ch / 2})" font-size="10.5" font-weight="600" fill="#475467">MDS Dimension 2</text>
+      </svg>`;
+
+      container.querySelectorAll(".mds-hit").forEach(el => {
+        el.addEventListener("mousemove", evt => {
+          const p = pts[Number(el.dataset.i)];
+          showTooltip(evt, `<strong>${p.date}</strong><br/>${p.group}<br/>Daily Total: <b>${p.daily_total}</b> units`);
+        });
+        el.addEventListener("mouseleave", hideTooltip);
+      });
+    }
+
+    // ---------- Shared Card Builders ----------
+    function trendCardHTML() {
+      const rangeLabels = { week: "7-Day", month: "30-Day", all: "104-Day" };
+      return `
+        <article class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${COLORS.orange}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><path d="M3 20h18"/></svg>
+              <h2 class="chart-title">Energy Consumption Trends</h2>
+            </div>
+            <div class="btn-pill-group">
+              <button class="seg-btn ${state.trendRange === 'week' ? 'active' : ''}" data-range="week">Week</button>
+              <button class="seg-btn ${state.trendRange === 'month' ? 'active' : ''}" data-range="month">Month</button>
+              <button class="seg-btn ${state.trendRange === 'all' ? 'active' : ''}" data-range="all">All</button>
+            </div>
+          </div>
+          <div class="chart-sub">${rangeLabels[state.trendRange]} Daily Energy Consumption Trends</div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:${COLORS.green};"></span>Actual Consumption</span>
+            <span class="legend-item"><span class="legend-swatch dashed" style="border-color:${COLORS.greenLight};"></span>Optimized Target (−15%)</span>
+          </div>
+          <div class="chart-body" id="trendChart"></div>
+        </article>
+      `;
+    }
+
+    function forecastCardHTML() {
+      const isHoldout = state.forecastMode === "holdout";
+      return `
+        <article class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-wrap">
+              <h2 class="chart-title">Energy Forecasting</h2>
+            </div>
+            <button class="btn btn-mint" id="toggleForecastBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg>
+              ${isHoldout ? "Show 30d Forecast" : "Update Forecast"}
+            </button>
+          </div>
+          <div class="chart-sub">${isHoldout ? "14-Day Holdout Validation (Actual vs Predicted)" : "30-Day Energy Consumption Forecast"}</div>
+          <div class="chart-legend">
+            ${isHoldout
+              ? `<span class="legend-item"><span class="legend-swatch" style="background:${COLORS.indigo};"></span>Actual</span>
+                 <span class="legend-item"><span class="legend-swatch dashed" style="border-color:${COLORS.orange};"></span>Predicted</span>`
+              : `<span class="legend-item"><span class="legend-swatch" style="background:${COLORS.indigo};"></span>Historical</span>
+                 <span class="legend-item"><span class="legend-swatch dashed" style="border-color:${COLORS.orange};"></span>Forecast</span>
+                 <span class="legend-item"><span class="legend-swatch" style="background:${COLORS.orangeFill};border:1px solid #f2b782;"></span>95% Confidence Interval</span>`
+            }
+          </div>
+          <div class="chart-body" id="forecastChart"></div>
+        </article>
+      `;
+    }
+
+    function savingsCardHTML() {
+      const meta = {
+        dtw: { sub: "Optimization Savings Potential by DTW Group", legend: "Target Savings (units, 15% peak-shave)" },
+        kmeans: { sub: "Mean Electricity Consumption by K-Means Cluster", legend: "Mean Consumption (normalized units)" },
+        hourly: { sub: "Average Daily Load Curve (48 Half-Hour Intervals)", legend: "Evening Peak Window (18:00–22:00 highlighted)" },
+      }[state.savingsView];
+      return `
+        <article class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="${COLORS.orange}"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5" fill="#fff"/></svg>
+              <h2 class="chart-title">Savings Analysis</h2>
+            </div>
+            <button class="btn btn-mint" id="toggleSavingsBtn">⇄ Toggle View</button>
+          </div>
+          <div class="chart-sub">${meta.sub}</div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:${COLORS.green};"></span>${meta.legend}</span>
+          </div>
+          <div class="chart-body" id="savingsChart"></div>
+        </article>
+      `;
+    }
+
+    function patternsCardHTML() {
+      const meta = {
+        radar: {
+          sub: "Usage Pattern Analysis",
+          legend: `<span class="legend-item"><span class="legend-swatch" style="background:${COLORS.indigo};"></span>Current Usage Pattern</span>
+                   <span class="legend-item"><span class="legend-swatch" style="background:${COLORS.green};"></span>Optimal Pattern</span>`,
+        },
+        dtw_curves: {
+          sub: "DTW Daily Group Load Profiles",
+          legend: `<span class="legend-item"><span class="legend-swatch" style="background:${COLORS.g1};"></span>Group 1 (n=31)</span>
+                   <span class="legend-item"><span class="legend-swatch" style="background:${COLORS.g2};"></span>Group 2 (n=44)</span>
+                   <span class="legend-item"><span class="legend-swatch" style="background:${COLORS.g3};"></span>Group 3 (n=29)</span>`,
+        },
+        mds: {
+          sub: "Daily Usage Pattern Clusters (MDS of DTW Distances)",
+          legend: `<span class="legend-item"><span class="legend-swatch" style="background:${COLORS.g1};"></span>Group 1</span>
+                   <span class="legend-item"><span class="legend-swatch" style="background:${COLORS.g2};"></span>Group 2</span>
+                   <span class="legend-item"><span class="legend-swatch" style="background:${COLORS.g3};"></span>Group 3</span>`,
+        },
+      }[state.patternView];
+      return `
+        <article class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="${COLORS.orange}"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="12" cy="18" r="3"/><line x1="8.5" y1="7" x2="15" y2="7" stroke="${COLORS.orange}" stroke-width="2"/><line x1="7.5" y1="8.5" x2="11" y2="15.5" stroke="${COLORS.orange}" stroke-width="2"/><line x1="16.5" y1="9.5" x2="13" y2="15.5" stroke="${COLORS.orange}" stroke-width="2"/></svg>
+              <h2 class="chart-title">Usage Pattern Clusters</h2>
+            </div>
+            <button class="btn btn-mint" id="identifyPatternsBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+              Identify Patterns
+            </button>
+          </div>
+          <div class="chart-sub">${meta.sub}</div>
+          <div class="chart-legend">${meta.legend}</div>
+          <div class="chart-body" id="patternChart"></div>
+        </article>
+      `;
+    }
+
+    function wireCommonCharts() {
+      const tc = document.getElementById("trendChart");
+      if (tc) {
+        renderTrendSVG(tc, state.trendRange);
+        document.querySelectorAll("[data-range]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.trendRange = btn.dataset.range;
+            renderView();
+          });
+        });
+      }
+
+      const fc = document.getElementById("forecastChart");
+      if (fc) {
+        renderForecastSVG(fc, state.forecastMode);
+        const btn = document.getElementById("toggleForecastBtn");
+        if (btn) btn.addEventListener("click", () => {
+          state.forecastMode = state.forecastMode === "future" ? "holdout" : "future";
+          renderView();
+          showToast(state.forecastMode === "holdout" ? "Showing 14-day holdout validation" : "Forecast refreshed (30-day Ridge model)");
+        });
+      }
+
+      const sc = document.getElementById("savingsChart");
+      if (sc) {
+        if (state.savingsView === "dtw") {
+          renderBarSVG(
+            sc,
+            DATA.dtw_groups.map(g => g.group),
+            DATA.dtw_groups.map(g => g.savings_potential),
+            [COLORS.green, "#68b56c", "#3e7d43"],
+            "Savings Target (units)",
+            i => `<br/>Days: <b>${DATA.dtw_groups[i].days}</b><br/>Avg Daily Total: <b>${DATA.dtw_groups[i].daily_total}</b>`
+          );
+        } else if (state.savingsView === "kmeans") {
+          renderBarSVG(
+            sc,
+            DATA.kmeans_clusters.map(c => `Cluster ${c.cluster} (${c.label})`),
+            DATA.kmeans_clusters.map(c => c.mean_consumption),
+            [COLORS.indigo, COLORS.green],
+            "Mean Load (units)",
+            i => `<br/>Readings: <b>${DATA.kmeans_clusters[i].count}</b> (${DATA.kmeans_clusters[i].share}%)<br/>Anomalies: <b>${DATA.kmeans_clusters[i].anomalies}</b>`
+          );
+        } else {
+          renderLoadCurveSVG(sc, false);
+        }
+        const btn = document.getElementById("toggleSavingsBtn");
+        if (btn) btn.addEventListener("click", () => {
+          const order = ["dtw", "kmeans", "hourly"];
+          state.savingsView = order[(order.indexOf(state.savingsView) + 1) % order.length];
+          renderView();
+        });
+      }
+
+      const pc = document.getElementById("patternChart");
+      if (pc) {
+        if (state.patternView === "radar") renderRadarSVG(pc);
+        else if (state.patternView === "dtw_curves") renderLoadCurveSVG(pc, true);
+        else renderMDSScatterSVG(pc);
+        const btn = document.getElementById("identifyPatternsBtn");
+        if (btn) btn.addEventListener("click", () => {
+          const order = ["radar", "dtw_curves", "mds"];
+          state.patternView = order[(order.indexOf(state.patternView) + 1) % order.length];
+          renderView();
+        });
+      }
+    }
+
+    // ---------- Tab Views ----------
+    function renderView() {
+      const container = document.getElementById("viewContent");
+      const kpiRow = document.getElementById("kpiRow");
+      const titleEl = document.getElementById("pageTitle");
+      const subEl = document.getElementById("pageSubtitle");
+
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
+
+      if (state.tab === "analytics") {
+        titleEl.textContent = "Advanced Energy Intelligence";
+        subEl.textContent = `Smart Meter Analytics · ${DATA.meta.total_records.toLocaleString()} readings · ${DATA.meta.complete_days} complete days (${DATA.meta.date_start.slice(0, 10)} – 2024-04-13)`;
+        kpiRow.classList.remove("hidden");
+        container.innerHTML = `<div class="charts-grid">${trendCardHTML()}${forecastCardHTML()}${savingsCardHTML()}${patternsCardHTML()}</div>`;
+        wireCommonCharts();
+        return;
+      }
+
+      if (state.tab === "home") {
+        titleEl.textContent = "Smart Meter Energy Platform";
+        subEl.textContent = "Executive overview of consumption, anomalies, K-Means clusters, DTW daily groups, and forecasting";
+        kpiRow.classList.remove("hidden");
+        const mRows = DATA.monthly.map(m => `
+          <tr>
+            <td><strong>${m.Month}</strong></td>
+            <td>${m.days}</td>
+            <td>${m.total.toFixed(2)} units</td>
+            <td>${m.mean.toFixed(4)}</td>
+            <td><span class="badge badge-anom">${m.anomalies}</span></td>
+          </tr>`).join("");
+        container.innerHTML = `
+          <div class="charts-grid">
+            <article class="chart-card">
+              <div class="chart-header"><h2 class="chart-title">Dataset Health & Coverage</h2></div>
+              <div class="stat-mini-grid">
+                <div class="stat-mini"><div class="val">${DATA.meta.total_records.toLocaleString()}</div><div class="lbl">Total Readings</div></div>
+                <div class="stat-mini"><div class="val">${DATA.meta.complete_days}</div><div class="lbl">Complete Days</div></div>
+                <div class="stat-mini"><div class="val">${DATA.kpis.abnormal_count}</div><div class="lbl">Flagged Anomalies</div></div>
+              </div>
+              <p class="chart-note" style="margin-top:14px;text-align:left;line-height:1.6;">
+                • Interval: <strong>${DATA.meta.interval}</strong><br/>
+                • Range: <strong>${DATA.meta.date_start}</strong> to <strong>${DATA.meta.date_end}</strong><br/>
+                • Note: ${DATA.meta.partial_note}<br/>
+                • Scale: All numeric readings are normalized to <strong>[0.0, 1.0]</strong>.
+              </p>
+            </article>
+            <article class="chart-card">
+              <div class="chart-header"><h2 class="chart-title">Monthly Consumption Summary</h2></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Month</th><th>Complete Days</th><th>Total (units)</th><th>Mean Slot</th><th>Anomalies</th></tr></thead>
+                  <tbody>${mRows}</tbody>
+                </table>
+              </div>
+            </article>
+            ${trendCardHTML()}
+            ${patternsCardHTML()}
+          </div>`;
+        wireCommonCharts();
+        return;
+      }
+
+      if (state.tab === "dashboard") {
+        titleEl.textContent = "Operational Dashboard";
+        subEl.textContent = "Evening peak monitoring (6 PM – 10 PM) paired with consumption trends and cluster breakdown";
+        kpiRow.classList.remove("hidden");
+        container.innerHTML = `
+          <div class="charts-grid">
+            ${trendCardHTML()}
+            <article class="chart-card">
+              <div class="chart-header"><h2 class="chart-title">Average Daily Load Profile</h2></div>
+              <div class="chart-sub">48 Half-Hour Intervals · Evening Peak Highlighted</div>
+              <div class="chart-body" id="dashLoadCurve"></div>
+            </article>
+            ${savingsCardHTML()}
+            ${forecastCardHTML()}
+          </div>`;
+        wireCommonCharts();
+        renderLoadCurveSVG(document.getElementById("dashLoadCurve"), false);
+        return;
+      }
+
+      if (state.tab === "profiles") {
+        titleEl.textContent = "Daily Load Profiles";
+        subEl.textContent = "Half-hourly electricity load curves comparing overall demand against DTW pattern groups";
+        kpiRow.classList.add("hidden");
+        container.innerHTML = `
+          <div class="charts-grid">
+            <article class="chart-card span-2">
+              <div class="chart-header"><h2 class="chart-title">Overall Average Daily Load Curve (Evening Peak 18:00–22:00)</h2></div>
+              <div class="chart-sub">Evening Mean: ${DATA.kpis.evening_mean} vs Off-Peak Mean: ${DATA.kpis.offpeak_mean} (${DATA.kpis.evening_delta >= 0 ? "+" : ""}${DATA.kpis.evening_delta}%)</div>
+              <div class="chart-body" id="profOverall" style="min-height:300px;"></div>
+            </article>
+            <article class="chart-card span-2">
+              <div class="chart-header"><h2 class="chart-title">DTW Group Daily Load Profiles</h2></div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:${COLORS.g1};"></span>Group 1 (n=31)</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:${COLORS.g2};"></span>Group 2 (n=44)</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:${COLORS.g3};"></span>Group 3 (n=29)</span>
+              </div>
+              <div class="chart-body" id="profGroups" style="min-height:300px;"></div>
+            </article>
+          </div>`;
+        renderLoadCurveSVG(document.getElementById("profOverall"), false);
+        renderLoadCurveSVG(document.getElementById("profGroups"), true);
+        return;
+      }
+
+      if (state.tab === "clusters") {
+        titleEl.textContent = "K-Means & DTW Clustering";
+        subEl.textContent = `Separate tabular K-Means (k=2) and daily-curve DTW + K-Medoids (k=3, silhouette = ${DATA.meta.dtw_silhouette})`;
+        kpiRow.classList.add("hidden");
+        const gRows = DATA.dtw_groups.map((g, i) => `
+          <tr>
+            <td><span class="badge badge-g${i + 1}">${g.group}</span></td>
+            <td>${g.days}</td>
+            <td>${g.readings.toLocaleString()}</td>
+            <td>${g.daily_mean}</td>
+            <td>${g.daily_total}</td>
+            <td>${g.evening_mean}</td>
+          </tr>`).join("");
+        const kRows = DATA.kmeans_clusters.map(c => `
+          <tr>
+            <td><strong>Cluster ${c.cluster}</strong> (${c.label})</td>
+            <td>${c.count.toLocaleString()} (${c.share}%)</td>
+            <td>${c.mean_consumption}</td>
+            <td>${c.mean_temp}</td>
+            <td>${c.mean_humidity}</td>
+            <td>${c.anomalies}</td>
+          </tr>`).join("");
+        container.innerHTML = `
+          <div class="charts-grid">
+            <article class="chart-card">
+              <div class="chart-header"><h2 class="chart-title">DTW Cluster Map (MDS Projection)</h2></div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:${COLORS.g1};"></span>Group 1</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:${COLORS.g2};"></span>Group 2</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:${COLORS.g3};"></span>Group 3</span>
+              </div>
+              <div class="chart-body" id="clusterMDS"></div>
+              <p class="chart-note">Silhouette score: <strong>${DATA.meta.dtw_silhouette}</strong> — overlapping daily shapes indicate subtle differentiation without Meter_IDs.</p>
+            </article>
+            <article class="chart-card">
+              <div class="chart-header"><h2 class="chart-title">DTW Daily Group Profiles</h2></div>
+              <div class="chart-body" id="clusterCurves"></div>
+              <p class="chart-note">104 complete days grouped by z-normalized DTW similarity (window = 6 half-hour slots = 3 hours).</p>
+            </article>
+            <article class="chart-card">
+              <div class="chart-header"><h2 class="chart-title">DTW Group Summary Table</h2></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Group</th><th>Days</th><th>Rows</th><th>Mean Slot</th><th>Avg Daily Total</th><th>Evening Mean</th></tr></thead>
+                  <tbody>${gRows}</tbody>
+                </table>
+              </div>
+            </article>
+            <article class="chart-card">
+              <div class="chart-header"><h2 class="chart-title">K-Means Cluster Summary Table</h2></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Cluster</th><th>Readings</th><th>Consumption</th><th>Temp</th><th>Humidity</th><th>Anomalies</th></tr></thead>
+                  <tbody>${kRows}</tbody>
+                </table>
+              </div>
+            </article>
+          </div>`;
+        renderMDSScatterSVG(document.getElementById("clusterMDS"));
+        renderLoadCurveSVG(document.getElementById("clusterCurves"), true);
+        return;
+      }
+
+      if (state.tab === "forecasting") {
+        const f = DATA.forecast;
+        titleEl.textContent = "Energy Demand Forecasting";
+        subEl.textContent = `${f.model_name} · Trained on ${DATA.meta.complete_days} complete daily totals`;
+        kpiRow.classList.add("hidden");
+        container.innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-icon">✓</div><div class="kpi-value">${f.accuracy}%</div><div class="kpi-label">Forecast Accuracy</div><span class="delta-pill delta-good">100% − MAPE</span></div>
+            <div class="kpi-card"><div class="kpi-icon">±</div><div class="kpi-value">${f.mae}</div><div class="kpi-label">Mean Abs Error (units)</div><span class="delta-pill delta-info">${f.holdout_days}d holdout</span></div>
+            <div class="kpi-card"><div class="kpi-icon">√</div><div class="kpi-value">${f.rmse}</div><div class="kpi-label">RMSE (units)</div><span class="delta-pill delta-info">Residual σ = ${f.residual_std}</span></div>
+            <div class="kpi-card"><div class="kpi-icon">%</div><div class="kpi-value">${f.mape}%</div><div class="kpi-label">MAPE</div><span class="delta-pill delta-good">Stable daily horizon</span></div>
+          </div>
+          <div class="charts-grid">
+            <article class="chart-card span-2">
+              <div class="chart-header"><h2 class="chart-title">30-Day Forward Forecast with 95% Confidence Interval</h2></div>
+              <div class="chart-body" id="fcFutureFull" style="min-height:300px;"></div>
+            </article>
+            <article class="chart-card span-2">
+              <div class="chart-header"><h2 class="chart-title">Holdout Validation: Actual vs Predicted (Last 14 Complete Days)</h2></div>
+              <div class="chart-body" id="fcHoldoutFull" style="min-height:280px;"></div>
+            </article>
+          </div>`;
+        renderForecastSVG(document.getElementById("fcFutureFull"), "future");
+        renderForecastSVG(document.getElementById("fcHoldoutFull"), "holdout");
+        return;
+      }
+
+      if (state.tab === "reports") {
+        titleEl.textContent = "Reports & Anomaly Alerts";
+        subEl.textContent = `Inspect all ${DATA.anomalies.length} flagged abnormal readings and export summary reports`;
+        kpiRow.classList.add("hidden");
+        container.innerHTML = `
+          <article class="chart-card" style="margin-bottom:18px;">
+            <div class="chart-header">
+              <h2 class="chart-title">Flagged Abnormal Readings (${DATA.anomalies.length})</h2>
+              <div class="header-actions">
+                <button class="btn btn-mint" id="dlCsvBtn">Download Anomalies CSV</button>
+                <button class="btn btn-indigo" id="dlHtmlBtn">Download HTML Report</button>
+              </div>
+            </div>
+            <div class="filter-bar">
+              <input class="filter-input" id="anomSearch" placeholder="Filter by timestamp (e.g. 2024-03)..." value="${state.anomSearch}" style="min-width:250px;"/>
+              <select class="filter-select" id="anomGroup">
+                <option value="ALL" ${state.anomGroup === "ALL" ? "selected" : ""}>All DTW Groups</option>
+                <option value="Group 1" ${state.anomGroup === "Group 1" ? "selected" : ""}>Group 1</option>
+                <option value="Group 2" ${state.anomGroup === "Group 2" ? "selected" : ""}>Group 2</option>
+                <option value="Group 3" ${state.anomGroup === "Group 3" ? "selected" : ""}>Group 3</option>
+                <option value="Unassigned" ${state.anomGroup === "Unassigned" ? "selected" : ""}>Unassigned</option>
+              </select>
+              <span id="anomCountLbl" style="font-size:12px;color:#667085;font-weight:600;"></span>
+            </div>
+            <div class="table-wrap" style="max-height:460px;overflow-y:auto;">
+              <table>
+                <thead><tr><th>Timestamp</th><th>Consumption</th><th>Temp</th><th>Humidity</th><th>K-Means</th><th>DTW Group</th></tr></thead>
+                <tbody id="anomBody"></tbody>
+              </table>
+            </div>
+          </article>`;
+
+        const renderAnomTable = () => {
+          const q = state.anomSearch.trim().toLowerCase();
+          const filtered = DATA.anomalies.filter(r =>
+            (!q || r.timestamp.toLowerCase().includes(q)) &&
+            (state.anomGroup === "ALL" || r.dtw === state.anomGroup)
+          );
+          document.getElementById("anomCountLbl").textContent = `Showing ${filtered.length} of ${DATA.anomalies.length} records`;
+          document.getElementById("anomBody").innerHTML = filtered.map(r => {
+            const cls = r.dtw === "Group 1" ? "badge-g1" : r.dtw === "Group 2" ? "badge-g2" : r.dtw === "Group 3" ? "badge-g3" : "badge-na";
+            return `<tr>
+              <td>${r.timestamp}</td>
+              <td><strong>${r.consumption.toFixed(4)}</strong></td>
+              <td>${r.temp.toFixed(3)}</td>
+              <td>${r.humidity.toFixed(3)}</td>
+              <td>Cluster ${r.kmeans}</td>
+              <td><span class="badge ${cls}">${r.dtw}</span></td>
+            </tr>`;
+          }).join("");
+        };
+        renderAnomTable();
+        document.getElementById("anomSearch").addEventListener("input", e => { state.anomSearch = e.target.value; renderAnomTable(); });
+        document.getElementById("anomGroup").addEventListener("change", e => { state.anomGroup = e.target.value; renderAnomTable(); });
+        document.getElementById("dlCsvBtn").addEventListener("click", downloadAnomaliesCSV);
+        document.getElementById("dlHtmlBtn").addEventListener("click", downloadReportHTML);
+      }
+    }
+
+    // ---------- Export & Modal ----------
+    function triggerDownload(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${filename}`);
+    }
+
+    function downloadAnomaliesCSV() {
+      const header = "Timestamp,Electricity_Consumed,Temperature,Humidity,KMeans_Cluster,DTW_Group\n";
+      const rows = DATA.anomalies.map(r => `${r.timestamp},${r.consumption},${r.temp},${r.humidity},${r.kmeans},${r.dtw}`).join("\n");
+      triggerDownload("smart_meter_anomalies.csv", header + rows, "text/csv");
+    }
+
+    function downloadReportHTML() {
+      const k = DATA.kpis, m = DATA.meta, f = DATA.forecast;
+      const gRows = DATA.dtw_groups.map(g => `<tr><td>${g.group}</td><td>${g.days}</td><td>${g.daily_mean}</td><td>${g.daily_total}</td><td>${g.savings_potential}</td></tr>`).join("");
+      const kRows = DATA.kmeans_clusters.map(c => `<tr><td>Cluster ${c.cluster} (${c.label})</td><td>${c.count} (${c.share}%)</td><td>${c.mean_consumption}</td><td>${c.anomalies}</td></tr>`).join("");
+      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Smart Meter Energy Report</title>
+        <style>body{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:32px auto;padding:0 20px;color:#1d2939}h1{color:#2f6f33}table{width:100%;border-collapse:collapse;margin:12px 0 24px}th,td{border:1px solid #d9e4da;padding:8px 10px;text-align:left}th{background:#eef7ef}</style></head>
+        <body><h1>Smart Meter Energy Intelligence Report</h1>
+        <p><strong>Dataset:</strong> ${m.dataset} (${m.total_records} readings, ${m.complete_days} complete days, ${m.date_start} to ${m.date_end})</p>
+        <h2>Key Metrics</h2>
+        <ul><li>Total Consumption: <strong>${k.total_consumption}</strong> normalized units</li>
+        <li>15% Savings Target: <strong>${k.savings_potential}</strong> units</li>
+        <li>Normal Operation Rate: <strong>${k.efficiency_rate}%</strong> (${k.abnormal_count} anomalies)</li>
+        <li>Forecast Accuracy (${f.model_name}): <strong>${f.accuracy}%</strong> (MAE=${f.mae}, RMSE=${f.rmse}, MAPE=${f.mape}%)</li>
+        <li>DTW Silhouette Score: <strong>${m.dtw_silhouette}</strong></li></ul>
+        <h2>DTW Daily Groups</h2><table><tr><th>Group</th><th>Days</th><th>Mean Slot</th><th>Avg Daily Total</th><th>Savings Target</th></tr>${gRows}</table>
+        <h2>K-Means Clusters</h2><table><tr><th>Cluster</th><th>Readings</th><th>Mean Consumption</th><th>Anomalies</th></tr>${kRows}</table>
+        <p style="font-size:12px;color:#667085">${m.partial_note}</p></body></html>`;
+      triggerDownload("smart_meter_energy_report.html", html, "text/html");
+    }
+
+    function openAnalysisModal() {
+      const steps = [
+        ["1. Data Validation", `${DATA.meta.total_records.toLocaleString()} rows · ${DATA.meta.complete_days} complete days`],
+        ["2. K-Means Clustering (k=2)", `Cluster 0: ${DATA.kmeans_clusters[0].count} · Cluster 1: ${DATA.kmeans_clusters[1].count}`],
+        ["3. DTW + K-Medoids (k=3)", `Silhouette score: ${DATA.meta.dtw_silhouette}`],
+        ["4. Anomaly Review", `${DATA.kpis.abnormal_count} abnormal (${(100 - DATA.kpis.efficiency_rate).toFixed(1)}%)`],
+        ["5. Ridge Forecast (30d)", `Accuracy: ${DATA.forecast.accuracy}% (MAPE ${DATA.forecast.mape}%)`],
+      ];
+      document.getElementById("analysisSteps").innerHTML = steps.map(([k, v]) => `<li class="step-item"><strong>${k}</strong><span class="badge badge-g3">${v}</span></li>`).join("");
+      document.getElementById("analysisModal").classList.add("open");
+    }
+
+    // ---------- Event Listeners ----------
+    document.getElementById("navLinks").addEventListener("click", e => {
+      const btn = e.target.closest("[data-tab]");
+      if (!btn) return;
+      state.tab = btn.dataset.tab;
+      renderView();
+    });
+
+    document.getElementById("runAnalysisBtn").addEventListener("click", openAnalysisModal);
+    document.getElementById("generateReportBtn").addEventListener("click", downloadReportHTML);
+    document.getElementById("modalDownloadBtn").addEventListener("click", downloadReportHTML);
+    document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("analysisModal").classList.remove("open"));
+    document.getElementById("analysisModal").addEventListener("click", e => {
+      if (e.target.id === "analysisModal") e.target.classList.remove("open");
+    });
+
+    // Footer
+    document.getElementById("footerNote").innerHTML = `
+      <span><strong>Source:</strong> ${DATA.meta.dataset} · All values are normalized dataset units [0, 1] · ${DATA.meta.partial_note}</span>
+      <span><strong>DTW Silhouette:</strong> ${DATA.meta.dtw_silhouette} · <strong>Forecast Model:</strong> ${DATA.forecast.model_name}</span>
+    `;
+
+    // Initial render
+    renderKPIs();
+    renderView();
+  </script>
+</body>
+</html>
